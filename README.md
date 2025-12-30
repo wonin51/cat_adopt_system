@@ -39,6 +39,14 @@ USE catweb;
 
 在MYSQL界面，运行  SQL插入数据.txt  里面的语句建表
 
+#### 转换为哈希值
+
+在终端进入backend子目录，运行命令
+```
+node .\hash-passwords.js
+node .\hashAdmin.js 
+```
+
 #### 创建 `.env` 文件
 
 在项目根目录创建 `.env` 文件：
