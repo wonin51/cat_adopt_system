@@ -1,0 +1,71 @@
+CREATE TABLE users (
+    user_id CHAR(20) NOT NULL,
+    user_psw CHAR(20) NOT NULL,
+    user_gender ENUM('男', '女') NOT NULL,
+    user_job ENUM('学生', '公职人员', '无业', '其他') NOT NULL,
+    user_tele CHAR(20) NOT NULL,
+    PRIMARY KEY (user_id)
+);
+
+alter table users add column user_name char(50);
+
+CREATE TABLE admin (
+    admin_id CHAR(20) NOT NULL,
+    admin_psw CHAR(20) NOT NULL,
+    PRIMARY KEY (admin_id)
+);
+
+CREATE TABLE cats (
+    cat_id INT NOT NULL AUTO_INCREMENT COMMENT '猫咪ID，主键自增',
+    cat_name VARCHAR(50) NOT NULL COMMENT '猫咪名字',
+    breed VARCHAR(50) NOT NULL COMMENT '品种',
+    cat_age VARCHAR(20) NOT NULL COMMENT '年龄',
+    cat_gender ENUM('公', '母') NOT NULL COMMENT '性别',
+    health_status VARCHAR(255) NOT NULL COMMENT '健康状况描述',
+    is_neutered ENUM('是', '否', '不详') NOT NULL DEFAULT '不详' COMMENT '绝育情况',
+    vaccination ENUM('未接种', '已接种一针', '已接种两针', '已完成免疫', '不详') NOT NULL DEFAULT '不详' COMMENT '疫苗接种情况',
+    rescue_story TEXT COMMENT '救助故事/背景',
+    adoption_requirements TEXT COMMENT '领养条件/要求',
+    adoption_status ENUM('待领养', '已领养', '审核中') NOT NULL DEFAULT '待领养' COMMENT '领养状态',
+    personality TEXT COMMENT '性格描述',
+    primary_photo VARCHAR(255) COMMENT '主图URL',
+    created_by VARCHAR(50) COMMENT '创建人',
+    created_time DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    updated_time DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    is_deleted TINYINT DEFAULT 0 COMMENT '是否删除（0-未删除，1-已删除）',
+    PRIMARY KEY (cat_id),
+    INDEX idx_status (adoption_status),
+    INDEX idx_breed (breed),
+    INDEX idx_created_time (created_time)
+) COMMENT = '猫咪领养信息表';
+
+CREATE TABLE adopt (
+    user_id CHAR(20) NOT NULL COMMENT '用户ID',
+    user_tele CHAR(20) NOT NULL COMMENT '用户联系方式',
+    cat_id INT NOT NULL COMMENT '猫咪ID',
+    user_location VARCHAR(100) NOT NULL COMMENT '居住情况',
+    user_experience VARCHAR(200) NOT NULL COMMENT '养宠经验',
+    user_motivation VARCHAR(200) NOT NULL COMMENT '领养动机',
+    apply_time DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '申请时间',
+    
+    PRIMARY KEY (user_id, cat_id),  -- 联合主键
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
+    FOREIGN KEY (cat_id) REFERENCES cats(cat_id) ON DELETE CASCADE
+) COMMENT = '领养申请表';
+
+
+UPDATE cats
+SET primary_photo = SUBSTRING(primary_photo, 2)
+WHERE primary_photo LIKE '/%';
+
+
+ALTER TABLE users MODIFY user_psw VARCHAR(255) NOT NULL;
+
+CREATE TABLE favorites (
+  user_id CHAR(20) NOT NULL,
+  cat_id  INT NOT NULL,
+  created_time DATETIME DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (user_id, cat_id),
+  FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
+  FOREIGN KEY (cat_id)  REFERENCES cats(cat_id)  ON DELETE CASCADE
+);

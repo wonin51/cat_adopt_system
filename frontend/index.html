@@ -1,0 +1,295 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>猫咪领养系统 - 首页</title>
+<style type="text/css">
+body,td,th {
+	color: #FF6699;
+	font-family: "宋体";
+	text-align: center;
+	font-size: 36px;
+	font-weight: bold;
+}
+body {
+	margin-right: 2px;
+	background-color: #F5FDFF;
+	background-image: url(image/cat_background.png);
+	background-repeat: no-repeat;
+	background-size:100%;
+}
+.欢迎登录猫咪领养系统 {
+	color: #000;
+}
+.带我回家 {
+	font-size: 24px;
+	border-top-style: double;
+	border-right-style: double;
+	border-bottom-style: double;
+	border-left-style: double;
+	font-family: "微软雅黑";
+	color: #FFF;
+}
+
+/* 鼠标悬停在"带我回家"上的基础效果（仅保留基础样式，无动态过渡） */
+.带我回家:hover {
+	background-color: #FF9 !important; 
+	color: #333 !important; 
+	cursor: pointer; 
+}
+
+/* 确保只有带有"带我回家"类的单元格才有这个效果 */
+th.带我回家:hover {
+	background-color: #FF9 !important;
+	color: #633 !important;
+}
+.边栏2 {
+	font-size: 24px;
+	font-style: normal;
+	font-weight: normal;
+	border-top-style: none;
+	border-right-style: none;
+	border-bottom-style: none;
+	border-left-style: none;
+	color: #000;
+	padding-bottom: 2px;
+}
+.边栏 {
+	color: #000;
+	text-align: center;
+}
+.边栏 {
+	font-size: medium;
+}
+.边栏 {
+	font-size: 18px;
+}
+.边栏 {
+	font-size: 36px;
+}
+.边栏 {
+	font-size: 24px;
+	text-align: center;
+}
+.边栏1 {
+	color: #8B8B8B;
+}
+.边栏2 {
+	text-align: center;
+}
+.line {
+}
+.table边栏 {
+	border-top-style: dotted;
+	border-right-style: dotted;
+	border-bottom-style: dotted;
+	border-left-style: dotted;
+}
+.边栏2 .边栏2 {
+	font-weight: bold;
+	text-align: center;
+}
+.边栏2 .line .line {
+	font-size: 16px;
+}
+
+/* 用户信息表样式 - 无边框 */
+.用户信息表 {
+    border: none !important;
+    border-collapse: collapse !important;
+    background-color: white !important;
+}
+
+.用户信息表 table {
+    border: none !important;
+}
+
+.用户信息表 th {
+    border: none !important;
+    background-color: white !important;
+}
+
+.用户信息表 .边栏 {
+    font-size: 24px !important;
+    font-weight: bold !important;
+    color: #008ACC !important;
+}
+
+.用户信息表 .边栏1 {
+    color: #8B8B8B !important;
+    font-size: 18px !important;
+}
+
+.用户信息表 .line {
+    color: #E0E0E0 !important;
+    font-size: 16px !important;
+    letter-spacing: -1px !important;
+}
+
+.用户信息表 .边栏2 {
+    font-size: 24px !important;
+    color: #000 !important;
+    cursor: pointer !important;
+}
+
+.用户信息表 .边栏2:hover {
+    color: #3399FF !important;
+    background-color: #F0F9FF !important;
+}
+
+.中间1 {
+	font-size: 36px;
+}
+.中间2 {
+	color: #000000;
+	text-align: center;
+	font-size: 18px;
+}
+.中间3 {
+	text-align: right;
+	color: #000000;
+	font-size: 24px;
+}
+.中间4 {
+	font-size: 16px;
+}
+.中间4 {
+	font-size: 18px;
+}
+
+/* 猫咪列表表格样式 - 有边框 */
+.猫咪表格 {
+    border-collapse: collapse !important;
+    border: 2px solid #66CCFF !important;
+    background-color: white !important;
+}
+
+.猫咪表格 th {
+    border: 1px solid #66CCFF !important;
+    padding: 15px 10px !important;
+    text-align: center !important;
+    font-size: 20px !important;
+    color: #008ACC !important;
+    background-color: #F0F9FF !important;
+    font-weight: bold !important;
+}
+
+.猫咪表格 td {
+    border: 1px solid #66CCFF !important;
+    padding: 15px 10px !important;
+    text-align: center !important;
+    font-size: 18px !important;
+    color: #000000 !important;
+    background-color: white !important;
+}
+
+.猫咪表格 td:last-child {
+    color: #66CCFF !important;
+    font-weight: bold !important;
+}
+.边栏2 {
+	color: #09F;
+}
+.边栏2 {
+	color: #06F;
+}
+.下一页 {
+	font-size: 16px;
+}
+.下一页 {
+	font-size: 18px;
+}
+.标题 {
+	font-size: 60px;
+	font-family: "华文行楷";
+	color: #000099;
+	font-weight: normal;
+}
+/* 保留欢迎文字的逐字跳动动画关键帧 */
+@keyframes wordJump {
+    0% { opacity: 0; transform: translateY(30px) scale(0.8); } 
+    70% { transform: translateY(-15px) scale(1.1); } 
+    100% { opacity: 1; transform: translateY(0) scale(1); } 
+}
+/* 单个文字的样式 */
+.word-item {
+    display: inline-block; 
+    margin: 0 5px; 
+    animation: wordJump 0.6s ease forwards; 
+    opacity: 0; 
+}
+.滚动链接 {
+	font-size: 36px;
+	font-family: "楷体";
+	color: #3366FF;
+}
+.滚动链接 {
+	font-size: 24px;
+	font-family: "楷体";
+	color: #000000;
+	font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+<table width="800" border="0">
+  <tr>
+    <th width="800" scope="col"><img src="image/标题背景.jpg" width="1600" height="199"  /></th>
+  </tr>
+</table>
+<table width="1600" border="0">
+  <tr>
+    <td>&nbsp;</td>
+  </tr>
+</table>
+<table width="1600" border="0">
+  <tr>
+    <!-- 标题容器 -->
+    <td class="标题" id="title-container"></td>
+  </tr>
+</table>
+<table width="1600" border="0">
+  <tr>
+    <td height="160"><img src="icon/PhCatBold.png" width="128" height="128" /></td>
+  </tr>
+  <tr>
+    <td height="50" valign="bottom">在等一个人带我回家......</td>
+  </tr>
+  <tr>
+    <td class="滚动链接">&nbsp;</td>
+  </tr>
+  
+  <!-- 替换为静态简洁文字，无动态框 -->
+  <tr>
+    <td style="font-size: 24px; color: #000; padding: 10px 0;">
+      每只待领养猫咪均完成健康检查与疫苗接种
+    </td>
+  </tr>
+  <tr>
+    <td style="font-size: 24px; color: #000; padding: 10px 0;">
+      登录后可查看猫咪详细信息，申请领养
+    </td>
+  </tr>
+  
+</table>
+<table width="1600" border="0">
+  <tr>
+    <td height="82">欲知详情，请<a href="login.html" style="color: #008ACC; text-decoration: underline;">登录</a> 或 <a href="register.html" style="color: #008ACC; text-decoration: underline;">注册</a></td>
+  </tr>
+</table>
+<p><script type="text/javascript">
+// 保留标题的逐字弹跳动画
+var titleText = "欢迎使用猫咪领养系统！";
+var titleContainer = document.getElementById("title-container");
+for (var i = 0; i < titleText.length; i++) {
+    var word = document.createElement("span");
+    word.className = "word-item";
+    word.textContent = titleText[i];
+    word.style.animationDelay = i * 0.1 + "s";
+    titleContainer.appendChild(word);
+}
+  </script>
+</p>
+</body>
+</html>

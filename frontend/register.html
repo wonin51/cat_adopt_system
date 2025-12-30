@@ -1,0 +1,772 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <title>猫咪领养系统 - 注册</title>
+  <style type="text/css">
+    /* 原有样式保持不变 */
+    body,td,th {
+      color: #000000;
+      font-family: "微软雅黑";
+      font-size: 36px;
+    }
+    body {
+      margin-right: 2px;
+      background-color: #F5FDFF;
+      background-image: url(image/cat_background.png);
+      background-repeat: inherit;
+      background-size: 100%;
+      font-family: "微软雅黑";
+    }
+    .欢迎登录猫咪领养系统 {
+      color: #000;
+    }
+    .带我回家 {
+      font-size: 24px;
+      border-top-style: double;
+      border-right-style: double;
+      border-bottom-style: double;
+      border-left-style: double;
+      font-family: "微软雅黑";
+      color: #FFF;
+    }
+
+    .带我回家:hover {
+      background-color: #FF9 !important;
+      color: #333 !important;
+      cursor: pointer;
+    }
+
+    th.带我回家:hover {
+      background-color: #FF9 !important;
+      color: #633 !important;
+    }
+    .边栏2 {
+      font-size: 24px;
+      font-style: normal;
+      font-weight: normal;
+      border-top-style: none;
+      border-right-style: none;
+      border-bottom-style: none;
+      border-left-style: none;
+      color: #000;
+      padding-bottom: 2px;
+    }
+    .边栏 {
+      color: #000;
+      text-align: center;
+    }
+    .边栏 {
+      font-size: medium;
+    }
+    .边栏 {
+      font-size: 18px;
+    }
+    .边栏 {
+      font-size: 36px;
+    }
+    .边栏 {
+      font-size: 24px;
+      text-align: center;
+    }
+    .边栏1 {
+      color: #8B8B8B;
+    }
+    .边栏2 {
+      text-align: center;
+    }
+    .line {
+    }
+    .table边栏 {
+      border-top-style: dotted;
+      border-right-style: dotted;
+      border-bottom-style: dotted;
+      border-left-style: dotted;
+    }
+    .边栏2 .边栏2 {
+      font-weight: bold;
+      text-align: center;
+    }
+    .边栏2 .line .line {
+      font-size: 16px;
+    }
+
+    .用户信息表 {
+      border: none !important;
+      border-collapse: collapse !important;
+      background-color: white !important;
+    }
+
+    .用户信息表 table {
+      border: none !important;
+    }
+
+    .用户信息表 th {
+      border: none !important;
+      background-color: white !important;
+    }
+
+    .用户信息表 .边栏 {
+      font-size: 24px !important;
+      font-weight: bold !important;
+      color: #008ACC !important;
+    }
+
+    .用户信息表 .边栏1 {
+      color: #8B8B8B !important;
+      font-size: 18px !important;
+    }
+
+    .用户信息表 .line {
+      color: #E0E0E0 !important;
+      font-size: 16px !important;
+      letter-spacing: -1px !important;
+    }
+
+    .用户信息表 .边栏2 {
+      font-size: 24px !important;
+      color: #000 !important;
+      cursor: pointer !important;
+    }
+
+    .用户信息表 .边栏2:hover {
+      color: #3399FF !important;
+      background-color: #F0F9FF !important;
+    }
+
+    .中间1 {
+      font-size: 36px;
+      font-family: "微软雅黑";
+      text-align: left;
+    }
+    .中间2 {
+      color: #000000;
+      text-align: center;
+      font-size: 18px;
+    }
+    .中间3 {
+      text-align: right;
+      color: #000000;
+      font-size: 24px;
+    }
+    .中间4 {
+      font-size: 16px;
+    }
+    .中间4 {
+      font-size: 18px;
+    }
+
+    .猫咪表格 {
+      border-collapse: collapse !important;
+      border: 2px solid #66CCFF !important;
+      background-color: white !important;
+    }
+
+    .猫咪表格 th {
+      border: 1px solid #66CCFF !important;
+      padding: 15px 10px !important;
+      text-align: center !important;
+      font-size: 20px !important;
+      color: #008ACC !important;
+      background-color: #F0F9FF !important;
+      font-weight: bold !important;
+    }
+
+    .猫咪表格 td {
+      border: 1px solid #66CCFF !important;
+      padding: 15px 10px !important;
+      text-align: center !important;
+      font-size: 18px !important;
+      color: #000000 !important;
+      background-color: white !important;
+    }
+
+    .猫咪表格 td:last-child {
+      color: #66CCFF !important;
+      font-weight: bold !important;
+    }
+    .边栏2 {
+      color: #09F;
+    }
+    .边栏2 {
+      color: #06F;
+    }
+    .下一页 {
+      font-size: 16px;
+    }
+    .下一页 {
+      font-size: 18px;
+    }
+    .标题 {
+      font-size: 60px;
+      font-family: "华文行楷";
+      color: #000099;
+      font-weight: normal;
+    }
+    @keyframes wordJump {
+      0% { opacity: 0; transform: translateY(30px) scale(0.8); }
+      70% { transform: translateY(-15px) scale(1.1); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .word-item {
+      display: inline-block;
+      margin: 0 5px;
+      animation: wordJump 0.6s ease forwards;
+      opacity: 0;
+    }
+    .滚动链接 {
+      font-size: 36px;
+      font-family: "楷体";
+      color: #3366FF;
+    }
+    .滚动链接 {
+      font-size: 36px;
+      font-family: "微软雅黑";
+      color: #000000;
+    }
+    .标题 {
+      color: #006595;
+      font-family: "华文行楷";
+      text-align: center;
+    }
+    .表单格子 {
+      font-size: x-large;
+      font-family: "微软雅黑";
+      padding: 5px 10px;
+      border: 2px solid #66CCFF;
+      border-radius: 5px;
+    }
+    #form3 {
+      font-size: 14px;
+    }
+    #form3 #form3 {
+      font-size: 18px;
+      font-family: "微软雅黑";
+    }
+    /* 新增提示信息样式 */
+    .error提示 {
+      color: #FF3333;
+      font-size: 24px;
+      text-align: center;
+      margin: 10px 0;
+      height: 30px;
+    }
+    .success提示 {
+      color: #00CC66;
+      font-size: 24px;
+      text-align: center;
+      margin: 10px 0;
+      height: 30px;
+    }
+    body p {
+      font-size: 18px;
+    }
+
+    /* 错误输入框样式 */
+    .表单格子.error {
+      border-color: #FF3333 !important;
+      background-color: #FFF5F5 !important;
+    }
+
+    /* 选择框样式 */
+    select.表单格子 {
+      width: 100%;
+      font-size: x-large;
+      font-family: "微软雅黑";
+      padding: 5px 10px;
+      border: 2px solid #66CCFF;
+      border-radius: 5px;
+      background-color: white;
+    }
+
+    select.表单格子.error {
+      border-color: #FF3333 !important;
+      background-color: #FFF5F5 !important;
+    }
+  </style>
+</head>
+
+<body>
+<table width="800" border="0">
+  <tr>
+    <th width="800" scope="col"><img src="image/标题背景.jpg" width="1600" height="199"  /></th>
+  </tr>
+</table>
+<table width="1600" border="0">
+  <tr>
+    <td>&nbsp;</td>
+  </tr>
+</table>
+<table width="1600" border="0">
+  <tr>
+    <td class="标题" id="title-container"></td>
+  </tr>
+</table>
+
+<!-- 错误提示行 -->
+<table width="1600" border="0">
+  <tr>
+    <td class="error提示" id="error提示"></td>
+  </tr>
+</table>
+
+<table width="1600" border="0">
+  <tr>
+    <td height="83" colspan="7"><h2 class="标题">注 册</h2></td>
+  </tr>
+  <tr>
+    <td width="340" height="73" valign="bottom">&nbsp;</td>
+    <td colspan="2" valign="middle" style="text-align: right; font-family: '楷体';">用户名：</td>
+    <td height="73" colspan="3" valign="middle"><label for="userID"></label>
+      <input name="userID" type="text" class="表单格子" id="userID" value="" />
+      <div id="userID-error" style="color:#FF3333; font-size:18px; display:none;"></div>
+    </td>
+    <td width="538" height="73" valign="bottom">&nbsp;</td>
+  </tr>
+  <tr>
+    <td height="68" class="滚动链接">&nbsp;</td>
+    <td colspan="2" class="滚动链接" style="text-align: right; font-family: '楷体';">密码：</td>
+    <td colspan="3" class="滚动链接">
+      <input name="userID2" type="password" class="表单格子" id="psw" value="" />
+      <div id="psw-error" style="color:#FF3333; font-size:18px; display:none;"></div>
+    </td>
+    <td class="滚动链接">&nbsp;</td>
+  </tr>
+
+  <tr>
+    <td style="font-size: 24px; color: #000; padding: 10px 0;">&nbsp;</td>
+    <td colspan="2" align="right" style="font-size: 24px; color: #000; padding: 10px 0;"><span class="滚动链接" style="text-align: right; font-family: '楷体';">确认密码：</span></td>
+    <td colspan="3" style="font-size: 24px; color: #000; padding: 10px 0;"><span class="滚动链接">
+      <input name="confirmPsw" type="password" class="表单格子" id="confirmPsw" value="" />
+      <div id="confirmPsw-error" style="color:#FF3333; font-size:18px; display:none;"></div>
+    </span></td>
+    <td style="font-size: 24px; color: #000; padding: 10px 0;">&nbsp;</td>
+  </tr>
+  <tr>
+    <td style="font-size: 24px; color: #000; padding: 10px 0;">&nbsp;</td>
+    <td colspan="2" align="right" style="font-size: 24px; color: #000; padding: 10px 0;"><span class="滚动链接" style="text-align: right; font-family: '楷体';">注册权限：</span></td>
+    <td colspan="3" style="font-size: 24px; color: #000; padding: 10px 0;">
+      <select name="select" id="userType" class="表单格子">
+        <option value="user">普通用户</option>
+        <option value="admin">管理员</option>
+      </select>
+      <div id="userType-error" style="color:#FF3333; font-size:18px; display:none;"></div>
+    </td>
+    <td style="font-size: 24px; color: #000; padding: 10px 0;">&nbsp;</td>
+  </tr>
+  <tr>
+    <td style="font-size: 24px; color: #000; padding: 10px 0;">&nbsp;</td>
+    <td colspan="2" align="right" style="font-size: 24px; color: #000; padding: 10px 0;"><span class="滚动链接" style="text-align: right; font-family: '楷体';">姓名：</span></td>
+    <td colspan="3" style="font-size: 24px; color: #000; padding: 10px 0;">
+      <input name="userName" type="text" class="表单格子" id="userName" value="" />
+      <div id="userName-error" style="color:#FF3333; font-size:18px; display:none;"></div>
+    </td>
+    <td style="font-size: 24px; color: #000; padding: 10px 0;">&nbsp;</td>
+  </tr>
+  <tr>
+    <td style="font-size: 24px; color: #000; padding: 10px 0;">&nbsp;</td>
+    <td colspan="2" align="right" style="font-size: 24px; color: #000; padding: 10px 0;"><span class="滚动链接" style="text-align: right; font-family: '楷体';">性别：</span></td>
+    <td style="font-size: 24px; color: #000; padding: 10px 0;">
+      <form id="form4" name="form4" method="post" action="">
+        <p>
+          <label>
+            <input type="radio" name="gender" value="男" id="gender_male" />
+            男</label>
+          <br />
+          <label>
+            <input type="radio" name="gender" value="女" id="gender_female" />
+            女</label>
+          <br />
+        </p>
+      </form>
+      <div id="gender-error" style="color:#FF3333; font-size:18px; display:none;"></div>
+    </td>
+    <td style="font-size: 24px; color: #000; padding: 10px 0;">&nbsp;</td>
+    <td style="font-size: 24px; color: #000; padding: 10px 0;">&nbsp;</td>
+    <td style="font-size: 24px; color: #000; padding: 10px 0;">&nbsp;</td>
+  </tr>
+  <tr>
+    <td align="right" style="font-size: 24px; color: #000; padding: 10px 0;">&nbsp;</td>
+    <td colspan="2" align="right" style="font-size: 24px; color: #000; padding: 10px 0;"><span class="滚动链接" style="text-align: right; font-family: '楷体';">联系方式：</span></td>
+    <td colspan="3" style="font-size: 24px; color: #000; padding: 10px 0;">
+      <input name="userTele" type="text" class="表单格子" id="userTele" value="" />
+      <div id="userTele-error" style="color:#FF3333; font-size:18px; display:none;"></div>
+    </td>
+    <td style="font-size: 24px; color: #000; padding: 10px 0;">&nbsp;</td>
+  </tr>
+  <tr>
+    <td align="right" style="font-size: 24px; color: #000; padding: 10px 0;">&nbsp;</td>
+    <td colspan="2" align="right" style="font-size: 24px; color: #000; padding: 10px 0;"><span class="滚动链接" style="text-align: right; font-family: '楷体';">职业：</span></td>
+    <td style="font-size: 24px; color: #000; padding: 10px 0;">
+      <form id="form3" name="form3" method="post" action="">
+        <select name="userJob" id="userJob" class="表单格子">
+          <option value="">请选择职业</option>
+          <option value="学生">学生</option>
+          <option value="公职人员">公职人员</option>
+          <option value="无业">无业</option>
+          <option value="其他">其他</option>
+        </select>
+      </form>
+      <div id="userJob-error" style="color:#FF3333; font-size:18px; display:none;"></div>
+    </td>
+    <td colspan="2" style="font-size: 24px; color: #000; padding: 10px 0;">&nbsp;</td>
+    <td style="font-size: 24px; color: #000; padding: 10px 0;">&nbsp;</td>
+  </tr>
+  <tr>
+    <td style="font-size: 24px; color: #000; padding: 10px 0;">&nbsp;</td>
+    <td width="300" style="font-size: 24px; color: #000; padding: 10px 0;">&nbsp;</td>
+    <td width="70" style="font-size: 24px; color: #000; padding: 10px 0;">&nbsp;</td>
+    <td width="92" style="font-size: 24px; color: #000; padding: 10px 0;">
+      <input name="register_btn" type="button" class="表单格子" id="register_btn" value="注册" onclick="handleRegister(event)" />
+    </td>
+    <td width="133" style="font-size: 24px; color: #000; padding: 10px 0;">
+      <input name="reset" type="button" class="表单格子" id="reset" value="重置" onclick="resetForm()" />
+    </td>
+    <td width="97" style="font-size: 24px; color: #000; padding: 10px 0;">&nbsp;</td>
+    <td style="font-size: 24px; color: #000; padding: 10px 0;">&nbsp;</td>
+  </tr>
+  <tr>
+    <td style="font-size: 24px; color: #000; padding: 10px 0; font-weight: bold; font-family: '微软雅黑';"><span style="text-align: center"></span></td>
+    <td style="font-size: 24px; color: #000; padding: 10px 0; font-weight: bold; font-family: '微软雅黑';">&nbsp;</td>
+    <td style="font-size: 24px; color: #000; padding: 10px 0; font-weight: bold; font-family: '微软雅黑';">&nbsp;</td>
+    <td colspan="2" style="font-size: 24px; color: #000; padding: 10px 0; font-weight: bold; font-family: '微软雅黑';">已有账号？<a href="login.html">点我登录</a></td>
+    <td style="font-size: 24px; color: #000; padding: 10px 0; font-weight: bold; font-family: '微软雅黑';">&nbsp;</td>
+    <td style="font-size: 24px; color: #000; padding: 10px 0; font-weight: bold; font-family: '微软雅黑';">&nbsp;</td>
+  </tr>
+
+</table>
+<table width="1600" border="0">
+  <tr>
+    <td height="82">&nbsp;</td>
+  </tr>
+</table>
+
+<!-- 引入api.js -->
+<script src="api.js"></script>
+
+<script type="text/javascript">
+  // 标题动画
+  var titleText = "欢迎使用猫咪领养系统！";
+  var titleContainer = document.getElementById("title-container");
+  for (var i = 0; i < titleText.length; i++) {
+    var word = document.createElement("span");
+    word.className = "word-item";
+    word.textContent = titleText[i];
+    word.style.animationDelay = i * 0.1 + "s";
+    titleContainer.appendChild(word);
+  }
+
+  // 检查是否已登录
+  document.addEventListener('DOMContentLoaded', function() {
+    const token = localStorage.getItem('token');
+    if (token) {
+      showMessage('您已登录，如需注册新账号请先退出当前账号', 'error');
+    }
+  });
+
+  // 显示消息函数
+  function showMessage(message, type) {
+    var errorElement = document.getElementById('error提示');
+    if (type === 'success') {
+      errorElement.className = 'success提示';
+    } else {
+      errorElement.className = 'error提示';
+    }
+    errorElement.textContent = message;
+  }
+
+  // 清除所有错误提示
+  function clearAllErrors() {
+    var errorElements = document.querySelectorAll('[id$="-error"]');
+    errorElements.forEach(function(el) {
+      el.style.display = 'none';
+      el.textContent = '';
+    });
+
+    var inputs = document.querySelectorAll('.表单格子');
+    inputs.forEach(function(input) {
+      input.classList.remove('error');
+    });
+
+    showMessage('', '');
+  }
+
+  // 显示字段错误
+  function showFieldError(fieldId, message) {
+    var field = document.getElementById(fieldId);
+    var errorElement = document.getElementById(fieldId + '-error');
+
+    if (field) {
+      field.classList.add('error');
+    }
+
+    if (errorElement) {
+      errorElement.textContent = message;
+      errorElement.style.display = 'block';
+    }
+  }
+
+  // 重置表单
+  function resetForm() {
+    document.getElementById('userID').value = '';
+    document.getElementById('psw').value = '';
+    document.getElementById('confirmPsw').value = '';
+    document.getElementById('userName').value = '';
+    document.getElementById('userTele').value = '';
+    document.getElementById('userJob').value = '';
+
+    // 清除单选按钮选择
+    var genderRadios = document.getElementsByName('gender');
+    for (var i = 0; i < genderRadios.length; i++) {
+      genderRadios[i].checked = false;
+    }
+
+    // 重置下拉框
+    document.getElementById('userType').value = 'user';
+
+    clearAllErrors();
+  }
+
+  // 注册处理函数
+  async function handleRegister(event) {
+    // 阻止默认行为
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+
+    // 清除之前的错误提示
+    clearAllErrors();
+
+    // 获取表单数据
+    var user_id = document.getElementById('userID').value.trim();
+    var user_psw = document.getElementById('psw').value.trim();
+    var confirm_psw = document.getElementById('confirmPsw').value.trim();
+    var user_name = document.getElementById('userName').value.trim();
+    var user_tele = document.getElementById('userTele').value.trim();
+    var user_job = document.getElementById('userJob').value;
+    var user_type = document.getElementById('userType').value;
+
+    // 获取性别
+    var user_gender = '';
+    var genderRadios = document.getElementsByName('gender');
+    for (var i = 0; i < genderRadios.length; i++) {
+      if (genderRadios[i].checked) {
+        user_gender = genderRadios[i].value;
+        break;
+      }
+    }
+
+    // 验证表单数据
+    var isValid = true;
+
+    // 验证用户ID
+    if (!user_id) {
+      showFieldError('userID', '请输入用户ID');
+      isValid = false;
+    } else if (user_id.length < 3 || user_id.length > 20) {
+      showFieldError('userID', '用户ID长度为3-20位');
+      isValid = false;
+    } else if (!/^[a-zA-Z0-9_]+$/.test(user_id)) {
+      showFieldError('userID', '用户ID只能包含字母、数字和下划线');
+      isValid = false;
+    }
+
+    // 验证密码
+    if (!user_psw) {
+      showFieldError('psw', '请输入密码');
+      isValid = false;
+    } else if (user_psw.length < 6) {
+      showFieldError('psw', '密码至少6位');
+      isValid = false;
+    }
+
+    // 验证确认密码
+    if (!confirm_psw) {
+      showFieldError('confirmPsw', '请确认密码');
+      isValid = false;
+    } else if (user_psw !== confirm_psw) {
+      showFieldError('confirmPsw', '两次输入的密码不一致');
+      isValid = false;
+    }
+
+    // 验证姓名
+    if (!user_name) {
+      showFieldError('userName', '请输入姓名');
+      isValid = false;
+    }
+
+    // 验证性别
+    if (!user_gender) {
+      showFieldError('gender', '请选择性别');
+      isValid = false;
+    }
+
+    // 验证联系方式
+    if (!user_tele) {
+      showFieldError('userTele', '请输入联系方式');
+      isValid = false;
+    } else if (!/^1[3-9]\d{9}$/.test(user_tele)) {
+      showFieldError('userTele', '请输入有效的手机号码');
+      isValid = false;
+    }
+
+    // 验证职业
+    if (!user_job) {
+      showFieldError('userJob', '请选择职业');
+      isValid = false;
+    }
+
+    // 如果验证失败，直接返回
+    if (!isValid) {
+      return false;
+    }
+
+    // 准备注册数据
+    var registerData = {
+      user_id: user_id,
+      user_psw: user_psw,
+      user_name: user_name,
+      user_gender: user_gender,
+      user_job: user_job,
+      user_tele: user_tele
+    };
+
+    // 获取注册按钮
+    var registerBtn = document.getElementById('register_btn');
+    var originalText = registerBtn.value;
+
+    // 显示加载状态
+    registerBtn.value = '注册中...';
+    registerBtn.disabled = true;
+
+    try {
+      // 根据用户类型调用不同的注册API
+      let response;
+      if (user_type === 'admin') {
+        response = await api.admin.register(registerData);
+      } else {
+        response = await api.user.register(registerData);
+      }
+
+      console.log('注册响应:', response);
+
+      if (response.code === 200) {
+        // 注册成功
+        showMessage('注册成功！正在跳转到登录页面...', 'success');
+
+        // 3秒后跳转到登录页
+        setTimeout(() => {
+          window.location.href = 'login.html';
+        }, 3000);
+      } else {
+        // API返回了非200状态码
+        throw new Error(response.message || '注册失败');
+      }
+    } catch (error) {
+      console.error('注册失败:', error);
+
+      var errorMessage = error.message || '注册失败';
+
+      // 根据错误类型提供更友好的提示
+      if (error.message && error.message.includes('用户ID已存在')) {
+        showFieldError('userID', '用户ID已存在，请换一个');
+        document.getElementById('userID').value = '';
+        document.getElementById('userID').focus();
+      } else if (error.message && error.message.includes('手机号已注册')) {
+        showFieldError('userTele', '手机号已注册，请使用其他手机号');
+        document.getElementById('userTele').value = '';
+        document.getElementById('userTele').focus();
+      } else if (error.message && (error.message.includes('网络') || error.message.includes('连接') || error.message.includes('请求失败'))) {
+        showMessage('网络连接失败，请检查网络后重试', 'error');
+      } else {
+        showMessage(`注册失败: ${errorMessage}`, 'error');
+      }
+    } finally {
+      // 恢复按钮状态
+      registerBtn.value = originalText;
+      registerBtn.disabled = false;
+    }
+
+    return false; // 防止默认行为
+  }
+
+  // 为输入框添加回车键注册功能
+  document.getElementById('userID').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      handleRegister(e);
+    }
+  });
+
+  document.getElementById('psw').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      handleRegister(e);
+    }
+  });
+
+  document.getElementById('confirmPsw').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      handleRegister(e);
+    }
+  });
+
+  document.getElementById('userName').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      handleRegister(e);
+    }
+  });
+
+  document.getElementById('userTele').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      handleRegister(e);
+    }
+  });
+
+  // 当输入框获得焦点时，清除该字段的错误提示
+  document.getElementById('userID').addEventListener('focus', function() {
+    this.classList.remove('error');
+    document.getElementById('userID-error').style.display = 'none';
+  });
+
+  document.getElementById('psw').addEventListener('focus', function() {
+    this.classList.remove('error');
+    document.getElementById('psw-error').style.display = 'none';
+  });
+
+  document.getElementById('confirmPsw').addEventListener('focus', function() {
+    this.classList.remove('error');
+    document.getElementById('confirmPsw-error').style.display = 'none';
+  });
+
+  document.getElementById('userName').addEventListener('focus', function() {
+    this.classList.remove('error');
+    document.getElementById('userName-error').style.display = 'none';
+  });
+
+  document.getElementById('userTele').addEventListener('focus', function() {
+    this.classList.remove('error');
+    document.getElementById('userTele-error').style.display = 'none';
+  });
+
+  // 当性别单选按钮被点击时，清除错误提示
+  var genderRadios = document.getElementsByName('gender');
+  for (var i = 0; i < genderRadios.length; i++) {
+    genderRadios[i].addEventListener('click', function() {
+      document.getElementById('gender-error').style.display = 'none';
+    });
+  }
+
+  // 当职业选择框改变时，清除错误提示
+  document.getElementById('userJob').addEventListener('change', function() {
+    this.classList.remove('error');
+    document.getElementById('userJob-error').style.display = 'none';
+  });
+</script>
+</p>
+</body>
+</html>

@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>猫咪管理 - 后台</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 本页专用样式 */
+        .manage-section {
+            background: #fff;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.05);
+        }
+        .manage-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .manage-header h2 {
+            color: #008ACC;
+        }
+        .btn-add {
+            background: #66BB6A;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .btn-add:hover {
+            background: #57a85a;
+        }
+        .manage-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .manage-table th,
+        .manage-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #E0F0FF;
+        }
+        .manage-table th {
+            background: #F0F9FF;
+            color: #008ACC;
+        }
+        .manage-table img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+        .action-btns button {
+            margin-right: 8px;
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .btn-edit {
+            background: #66CCFF;
+            color: #fff;
+        }
+        .btn-del {
+            background: #FF6699;
+            color: #fff;
+        }
+        .modal-form-group {
+            margin-bottom: 15px;
+        }
+        .modal-form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: #333;
+        }
+        .modal-form-group input,
+        .modal-form-group select,
+        .modal-form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #E0F0FF;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+        .modal-form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        .modal {
+            display: none;          /* 默认隐藏 */
+        }
+        .modal.active {
+            display: flex !important;
+            position: fixed !important;
+            inset: 0 !important;
+            z-index: 9999 !important;
+            background: rgba(0,0,0,.4) !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+
+
+        /* === 模态框美颜 === */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);   /* 毛玻璃 */
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: #fff;
+            border-radius: 16px;
+            padding: 32px 36px;
+            max-width: 480px;
+            width: 90%;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+            transform: scale(0.95);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .modal.active .modal-content {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        /* 标题美化 */
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+
+        .modal-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: #008ACC;
+        }
+
+        /* 关闭按钮 */
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #999;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .modal-close:hover { color: #ff6699; }
+
+        /* 表单美化 */
+        .modal-form-group label {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 6px;
+        }
+
+        .modal-form-group input,
+        .modal-form-group select,
+        .modal-form-group textarea {
+            border-radius: 8px;
+            border: 1px solid #d9ebff;
+            padding: 10px 12px;
+            font-size: 15px;
+            transition: border-color 0.2s;
+        }
+        .modal-form-group input:focus,
+        .modal-form-group select:focus,
+        .modal-form-group textarea:focus {
+            border-color: #66ccff;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(102, 204, 255, 0.2);
+        }
+
+        /* 底部按钮 */
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .btn-secondary {
+            background: #f2f2f2;
+            color: #333;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-secondary:hover { background: #e6e6e6; }
+
+        .btn-modify {
+            background: linear-gradient(135deg, #66bb6a, #57a85a);
+            color: #fff;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .btn-modify:hover { opacity: 0.9; }
+
+
+    </style>
+</head>
+<body>
+<!-- 顶部横幅 -->
+<div class="top-banner">
+    <img src="image/标题背景.jpg" alt="猫咪领养系统" id="banner-image">
+</div>
+
+<!-- 信息栏 -->
+<div class="info-bar">
+    <div class="container">
+        <div class="info-content">
+            <div class="system-name"><i class="fas fa-paw"></i> 猫咪领养系统 - 管理后台</div>
+            <div class="contact-info"><i class="fas fa-phone-alt"></i> 救助热线：<strong>400-123-4567</strong></div>
+            <div class="user-info">
+                <span class="user-greeting">管理员：<span id="admin-name"></span></span>
+                <a href="#" id="logout-btn" class="btn-secondary"><i class="fas fa-sign-out-alt"></i> 退出</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 导航菜单 -->
+<nav class="nav-menu">
+    <div class="container">
+        <!-- 添加 ul 包裹所有 li -->
+        <ul class="nav-list" style="display: flex; gap: 20px; list-style: none; padding: 0; margin: 0;">
+            <li class="nav-item">
+                <a href="cat_manage.html" class="nav-link active">
+                    <i class="fas fa-cat"></i> 猫咪管理
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="adopt_manage.html" class="nav-link">
+                    <i class="fas fa-file-alt"></i> 领养申请管理
+                </a>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<!-- 主体 -->
+<div class="container">
+    <div class="main-content fade-in">
+        <main class="content-area" style="width:100%;">
+            <div class="page-header">
+                <i class="fas fa-cat page-icon" style="color:#66CCFF;"></i>
+                <h1 class="page-title">猫咪管理</h1>
+            </div>
+
+            <div class="manage-section">
+                <div class="manage-header">
+                    <h2>猫咪列表</h2>
+                    <button class="btn-add" id="btn-open-add"><i class="fas fa-plus"></i> 新增猫咪</button>
+                </div>
+
+                <div class="search-box" style="margin-bottom:15px;">
+                    <input type="text" id="keyword" class="search-input" placeholder="搜索名称/品种">
+                    <button class="search-btn" id="btn-search"><i class="fas fa-search"></i> 搜索</button>
+                </div>
+
+                <table class="manage-table">
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>头像</th>
+                        <th>名称</th>
+                        <th>品种</th>
+                        <th>年龄</th>
+                        <th>性别</th>
+                        <th>状态</th>
+                        <th>操作</th>
+                    </tr>
+                    </thead>
+                    <tbody id="cat-tbody"></tbody>
+                </table>
+
+                <div class="pagination-container" style="margin-top:20px;">
+                    <button class="page-btn" id="prev">上一页</button>
+                    <span class="page-info" id="page-info"></span>
+                    <button class="page-btn" id="next">下一页</button>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- 新增/编辑模态框 -->
+<div class="modal" id="cat-modal">
+    <div class="modal-content" style="max-width:600px;">
+        <div class="modal-header">
+            <h3 class="modal-title" id="modal-title">新增猫咪</h3>
+            <button class="modal-close" id="modal-close">&times;</button>
+        </div>
+        <form id="cat-form">
+            <input type="hidden" id="cat_id" name="cat_id">
+            <div class="modal-form-group">
+                <label>名称 <span style="color:#FF6699;">*</span></label>
+                <input name="cat_name" required>
+            </div>
+            <div class="modal-form-group">
+                <label>品种 <span style="color:#FF6699;">*</span></label>
+                <input name="breed" required>
+            </div>
+            <div class="modal-form-group">
+                <label>年龄 <span style="color:#FF6699;">*</span></label>
+                <input name="cat_age" required>
+            </div>
+            <div class="modal-form-group">
+                <label>性别 <span style="color:#FF6699;">*</span></label>
+                <select name="cat_gender" required>
+                    <option value="公">公</option>
+                    <option value="母">母</option>
+                </select>
+            </div>
+            <div class="modal-form-group">
+                <label>是否绝育 <span style="color:#FF6699;">*</span></label>
+                <select name="is_neutered" required>
+                    <option value="是">是</option>
+                    <option value="否">否</option>
+                </select>
+            </div>
+            <div class="modal-form-group">
+                <label>疫苗情况   请填写以下选项（'未接种', '已接种一针', '已接种两针', '已完成免疫', '不详'）</label>
+                <input name="vaccination" placeholder="例：已接种一针">
+            </div>
+            <div class="modal-form-group">
+                <label>健康状态 <span style="color:#FF6699;">*</span></label>
+                <input name="health_status" required>
+            </div>
+            <div class="modal-form-group">
+                <label>性格描述</label>
+                <textarea name="personality"></textarea>
+            </div>
+            <div class="modal-form-group">
+                <label>主图URL</label>
+                <input name="primary_photo" placeholder="留空将使用默认图">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary" id="btn-cancel">取消</button>
+                <button type="submit" class="btn-modify">保存</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="container">
+        <p class="footer-text"><i class="fas fa-paw"></i> 猫咪领养系统 | 为每一只猫咪寻找温暖的家 <i class="fas fa-paw"></i></p>
+        <p class="footer-contact">© 猫咪救助中心 | 服务热线：400-123-4567</p>
+    </div>
+</footer>
+
+<script src="api.js"></script>
+
+<script>
+    (function () {
+        /* ========== 权限检查 ========== */
+        const adminInfo = JSON.parse(localStorage.getItem('adminInfo') || '{}');
+        const token = localStorage.getItem('admin_token') || localStorage.getItem('token');
+        if (!token || !adminInfo.admin_id) {
+            alert('请先以管理员身份登录');
+            location.replace('login.html');
+            return;
+        }
+        document.getElementById('admin-name').textContent = adminInfo.user_name || '管理员';
+
+        /* ========== 状态 ========== */
+        const state = {
+            page: 1,
+            pageSize: 10,
+            totalPages: 1,
+            keyword: ''
+        };
+
+        /* ========== DOM ========== */
+        const $tbody = document.getElementById('cat-tbody');
+        const $modal = document.getElementById('cat-modal');
+        const $form = document.getElementById('cat-form');
+
+        /* ========== 事件 ========== */
+        console.log('准备绑定新增按钮事件');
+        document.getElementById('btn-open-add').onclick = () => openModal();
+        console.log('已完成绑定');
+        document.getElementById('modal-close').onclick = () => closeModal();
+        document.getElementById('btn-cancel').onclick = () => closeModal();
+        document.getElementById('btn-search').onclick = () => {
+            state.keyword = document.getElementById('keyword').value.trim();
+            state.page = 1;
+            loadList();
+        };
+        document.getElementById('keyword').onkeypress = e => {
+            if (e.key === 'Enter') {
+                state.keyword = document.getElementById('keyword').value.trim();
+                state.page = 1;
+                loadList();
+            }
+        };
+        document.getElementById('prev').onclick = () => { if (state.page > 1) { state.page--; loadList(); } };
+        document.getElementById('next').onclick = () => { if (state.page < state.totalPages) { state.page++; loadList(); } };
+        document.getElementById('logout-btn').onclick = async e => {
+            e.preventDefault();
+            if (!confirm('确定退出？')) return;
+            try { await api.user.logout(); } catch {}
+            localStorage.clear();
+            location.replace('login.html');
+        };
+        $form.onsubmit = async e => {
+            e.preventDefault();
+            await saveCat();
+        };
+
+        /* ========== 功能 ========== */
+        async function loadList() {
+            PageUtils.showLoading();
+            try {
+                const params = { page: state.page, pageSize: state.pageSize };
+                if (state.keyword) params.keyword = state.keyword;
+                const res = await api.cats.getList(params);
+                if (res.code !== 200) throw new Error(res.message);
+                renderList(res.data.list);
+                state.totalPages = res.data.pagination.totalPages;
+                document.getElementById('page-info').textContent = `第 ${state.page} 页 / 共 ${state.totalPages} 页`;
+                document.getElementById('prev').disabled = state.page <= 1;
+                document.getElementById('next').disabled = state.page >= state.totalPages;
+            } catch (e) {
+                PageUtils.showMessage('加载失败：' + e.message, 'error');
+            } finally {
+                PageUtils.hideLoading();
+            }
+        }
+
+        function renderList(list) {
+            $tbody.innerHTML = list.map(cat => `
+        <tr>
+          <td>${cat.cat_id}</td>
+          <td><img src="${cat.primary_photo || 'images/default-cat.jpg'}" onerror="this.src='images/default-cat.jpg'"></td>
+          <td>${cat.cat_name}</td>
+          <td>${cat.breed}</td>
+          <td>${cat.cat_age}</td>
+          <td>${cat.cat_gender}</td>
+          <td>${cat.adoption_status}</td>
+          <td class="action-btns">
+            <button class="btn-edit" onclick="editCat(${cat.cat_id})"><i class="fas fa-edit"></i> 编辑</button>
+            <button class="btn-del" onclick="delCat(${cat.cat_id}, '${cat.cat_name}')"><i class="fas fa-trash"></i> 删除</button>
+          </td>
+        </tr>`).join('');
+        }
+
+        window.editCat = async id => {
+            PageUtils.showLoading();
+            try {
+                const res = await api.cats.getDetail(id);
+                if (res.code !== 200) throw new Error(res.message);
+                openModal(res.data);
+            } catch (e) {
+                PageUtils.showMessage('获取详情失败：' + e.message, 'error');
+            } finally {
+                PageUtils.hideLoading();
+            }
+        };
+
+        window.delCat = async (id, name) => {
+            if (!confirm(`确定删除"${name}"？此操作不可恢复！`)) return;
+            PageUtils.showLoading();
+            try {
+                // 使用正确的管理员删除接口
+                const res = await api.admin.deleteCat(id);  // ✅ 修改这里
+                if (res.code !== 200) throw new Error(res.message);
+                PageUtils.showMessage('删除成功', 'success');
+                loadList();
+            } catch (e) {
+                PageUtils.showMessage('删除失败：' + e.message, 'error');
+            } finally {
+                PageUtils.hideLoading();
+            }
+        };
+
+        function openModal(cat = null) {
+            console.log('[openModal] 被调用，$modal=', $modal);
+            $form.reset();
+            if (cat) {
+                document.getElementById('modal-title').textContent = '编辑猫咪';
+                for (const [k, v] of Object.entries(cat)) {
+                    const el = $form.elements[k];
+                    if (el) el.value = v || '';
+                }
+                const catIdInput = document.getElementById('cat_id');
+                if (catIdInput) {
+                    catIdInput.value = cat.cat_id;
+                    console.log('✅ 猫咪ID已设置为:', cat.cat_id);
+                }
+            } else {
+                document.getElementById('modal-title').textContent = '新增猫咪';
+                document.getElementById('cat_id').value = '';
+            }
+            console.log('>>> openModal 入口，cat=', cat);
+            $modal.classList.add('active');
+            console.log('>>> active 已加，当前 className=', $modal.className);
+        }
+
+        function closeModal() {
+            $modal.classList.remove('active');
+        }
+
+        async function saveCat() {
+            const data = new FormData($form);
+            const json = Object.fromEntries(data.entries());
+
+            // 验证必填字段
+            if (!json.cat_name || !json.breed || !json.cat_age || !json.cat_gender || !json.is_neutered||!json.health_status) {
+                PageUtils.showMessage('请填写必填项', 'error');
+                return;
+            }
+
+            PageUtils.showLoading('保存中...');
+            try {
+                const isEdit = !!json.cat_id;
+                const catId = json.cat_id;
+
+                console.log('保存数据:', json);
+
+                // 如果是编辑模式，删除cat_id字段
+                if (isEdit) {
+                    delete json.cat_id;
+                }
+
+                const res = isEdit
+                    ? await api.admin.updateCat(catId, json)
+                    : await api.admin.addCat(json);
+
+                console.log('保存响应:', res);
+
+                if (res.code !== 200) throw new Error(res.message || '保存失败');
+
+                PageUtils.showMessage('保存成功', 'success');
+                closeModal();
+                loadList();
+            } catch (e) {
+                console.error('保存错误详情:', e);
+                PageUtils.showMessage('保存失败：' + e.message, 'error');
+            } finally {
+                PageUtils.hideLoading();
+            }
+        }
+
+        /* ========== 初始化 ========== */
+        loadList();
+    })();
+</script>
+
+<!-- PageUtils 工具函数 -->
+<script>
+    window.PageUtils = (function () {
+        function showLoading(msg = '加载中...') {
+            if (document.getElementById('pg-loading')) return;
+            const div = document.createElement('div');
+            div.id = 'pg-loading';
+            div.innerHTML = `<div style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.45);z-index:9999;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;">${msg}</div>`;
+            document.body.appendChild(div);
+        }
+        function hideLoading() {
+            const el = document.getElementById('pg-loading');
+            if (el) el.remove();
+        }
+        function showMessage(msg, type = 'info') {
+            const color = { info: '#66CCFF', success: '#66BB6A', error: '#FF6699' }[type] || '#66CCFF';
+            const div = document.createElement('div');
+            div.style.cssText = `position:fixed;top:80px;left:50%;transform:translateX(-50%);background:${color};color:#fff;padding:10px 20px;border-radius:6px;z-index:10000;font-size:15px;`;
+            div.textContent = msg;
+            document.body.appendChild(div);
+            setTimeout(() => div.remove(), 2000);
+        }
+        function debounce(fn, delay = 300) {
+            let timer = null;
+            return function (...args) {
+                clearTimeout(timer);
+                timer = setTimeout(() => fn.apply(this, args), delay);
+            };
+        }
+        function formatDate(dateStr, fmt = 'YYYY-MM-DD HH:mm') {
+            const d = new Date(dateStr);
+            const pad = n => n.toString().padStart(2, '0');
+            return fmt
+                .replace('YYYY', d.getFullYear())
+                .replace('MM', pad(d.getMonth() + 1))
+                .replace('DD', pad(d.getDate()))
+                .replace('HH', pad(d.getHours()))
+                .replace('mm', pad(d.getMinutes()));
+        }
+        return { showLoading, hideLoading, showMessage, debounce, formatDate };
+    })();
+</script>
+</body>
+</html>

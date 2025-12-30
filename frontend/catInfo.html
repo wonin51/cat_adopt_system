@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>猫咪详情 - 猫咪领养系统</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .cat-detail-page {
+      background: linear-gradient(135deg, #F5FDFF 0%, #E0F0FF 100%);
+      min-height: 100vh;
+    }
+
+    .cat-detail-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .breadcrumb {
+      margin-bottom: 30px;
+    }
+
+    .breadcrumb a {
+      color: #66CCFF;
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .cat-detail-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+      margin-bottom: 40px;
+    }
+
+    .cat-header {
+      background: linear-gradient(135deg, #66CCFF 0%, #3399FF 100%);
+      padding: 30px;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cat-title {
+      font-size: 32px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .cat-meta {
+      display: flex;
+      gap: 20px;
+      font-size: 18px;
+      opacity: 0.9;
+    }
+
+    .cat-status {
+      padding: 8px 20px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .cat-content {
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    @media (max-width: 768px) {
+      .cat-content {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cat-images {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .main-image {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 15px;
+    }
+
+    .image-gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .gallery-image {
+      width: 100%;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-image:hover {
+      transform: scale(1.05);
+    }
+
+    .cat-info {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .info-section {
+      background: #F8FDFF;
+      padding: 25px;
+      border-radius: 12px;
+      border-left: 4px solid #66CCFF;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title i {
+      color: #66CCFF;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .info-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .info-label {
+      font-size: 14px;
+      color: #666;
+      font-weight: bold;
+    }
+
+    .info-value {
+      font-size: 16px;
+      color: #333;
+    }
+
+    .story-content, .requirements-content {
+      color: #666;
+      line-height: 1.8;
+      white-space: pre-line;
+    }
+
+    .cat-actions {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .adopt-btn {
+      padding: 15px 30px;
+      background: linear-gradient(135deg, #FF6699 0%, #FF9966 100%);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .adopt-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(255, 102, 153, 0.3);
+    }
+
+    .adopt-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .favorite-btn {
+      padding: 15px 30px;
+      background: white;
+      color: #FF6699;
+      border: 2px solid #FF6699;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .favorite-btn:hover {
+      background: #FFF0F5;
+    }
+
+    .favorite-btn.active {
+      background: #FF6699;
+      color: white;
+    }
+
+    .back-btn {
+      padding: 12px 25px;
+      background: white;
+      color: #66CCFF;
+      border: 2px solid #66CCFF;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .back-btn:hover {
+      background: #F0F9FF;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 6px 15px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: bold;
+      margin-left: 10px;
+    }
+
+    .status-available {
+      background: #E8F5E9;
+      color: #2E7D32;
+    }
+
+    .status-adopted {
+      background: #FFEBEE;
+      color: #C62828;
+    }
+
+    .status-review {
+      background: #FFF8E1;
+      color: #F57F17;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      width: 90%;
+      max-width: 500px;
+      animation: modalSlideIn 0.3s ease;
+    }
+
+    @keyframes modalSlideIn {
+      from {
+        transform: translateY(-50px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .no-cat {
+      text-align: center;
+      padding: 60px 20px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+    }
+
+    .no-cat i {
+      font-size: 64px;
+      color: #E0E0E0;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .no-cat h2 {
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .no-cat p {
+      color: #666;
+      margin-bottom: 30px;
+    }
+
+    .info-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .info-tag {
+      background: #E0F0FF;
+      color: #008ACC;
+      padding: 6px 15px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body class="cat-detail-page">
+<!-- 顶部横幅 -->
+<div class="top-banner">
+  <img src="image/标题背景.jpg" alt="猫咪领养系统" id="banner-image">
+</div>
+
+<!-- 信息栏 -->
+<div class="info-bar">
+  <div class="container">
+    <div class="info-content">
+      <div class="system-name">
+        <i class="fas fa-paw"></i> 猫咪领养系统
+      </div>
+      <div class="contact-info">
+        <i class="fas fa-phone-alt"></i> 救助热线：<strong id="contact-number">400-123-4567</strong>
+      </div>
+      <div class="user-info" id="user-info-section">
+        <!-- 动态加载用户信息 -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 导航菜单 -->
+<nav class="nav-menu">
+  <div class="container">
+    <ul class="nav-list" id="main-nav">
+      <li class="nav-item">
+        <a href="main.html" class="nav-link">
+          <i class="fas fa-home"></i> 带我回家
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="adopt_records.html" class="nav-link">
+          <i class="fas fa-clipboard-list"></i> 领养记录
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="user_Info_manage.html" class="nav-link">
+          <i class="fas fa-user-cog"></i> 个人信息
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="#" class="nav-link logout-link" id="logout-btn">
+          <i class="fas fa-sign-out-alt"></i> 退出
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="cat-detail-container">
+    <!-- 面包屑导航 -->
+    <div class="breadcrumb">
+      <a href="index.html"><i class="fas fa-home"></i> 首页</a> &gt;
+      <a href="main.html">带我回家</a> &gt;
+      <span id="breadcrumb-cat-name">猫咪详情</span>
+    </div>
+
+    <!-- 猫咪详情卡片 -->
+    <div id="cat-detail-content">
+      <!-- 动态加载猫咪详情 -->
+    </div>
+
+    <!-- 返回按钮 -->
+    <div style="text-align: center; margin-top: 40px;">
+      <button class="back-btn" onclick="window.history.back()">
+        <i class="fas fa-arrow-left"></i> 返回列表
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- 领养申请模态框 -->
+<div class="modal" id="adopt-modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 class="modal-title">领养申请</h3>
+      <button class="modal-close" id="close-modal">&times;</button>
+    </div>
+    <form id="adopt-form">
+      <input type="hidden" id="apply-cat-id">
+      <input type="hidden" id="apply-cat-name">
+
+      <div class="form-group">
+        <label class="form-label">猫咪名称</label>
+        <input type="text" class="form-control" id="modal-cat-name" readonly>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">居住情况 <span style="color: #FF6699;">*</span></label>
+        <textarea class="form-control" id="user-location"
+                  placeholder="请描述您的居住环境（如：自有住房/租房、有无院子、是否允许养宠等）"
+                  required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">养宠经验 <span style="color: #FF6699;">*</span></label>
+        <textarea class="form-control" id="user-experience"
+                  placeholder="请描述您的养宠经验（如：是否有养猫经验、是否了解猫咪护理知识等）"
+                  required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">领养动机 <span style="color: #FF6699;">*</span></label>
+        <textarea class="form-control" id="user-motivation"
+                  placeholder="请说明您想领养这只猫咪的原因"
+                  required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">联系方式</label>
+        <input type="tel" class="form-control" id="user-tele"
+               placeholder="请输入您的联系电话" value="">
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" id="cancel-adopt">取消</button>
+        <button type="submit" class="btn-modify">
+          <i class="fas fa-paper-plane"></i> 提交申请
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 页脚 -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <p class="footer-text">
+        <i class="fas fa-paw"></i> 猫咪领养系统 | 为每一只猫咪寻找温暖的家 <i class="fas fa-paw"></i>
+      </p>
+      <p class="footer-contact">
+        © 猫咪救助中心 | 服务热线：400-123-4567
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script src="api.js"></script>
+<script>
+  // 页面状态
+  const state = {
+    catId: null,
+    catInfo: null,
+    userInfo: null,
+    userFavorites: [],
+    isFavorite: false
+  };
+
+  // DOM元素
+  const elements = {
+    catDetailContent: document.getElementById('cat-detail-content'),
+    userInfoSection: document.getElementById('user-info-section'),
+    logoutBtn: document.getElementById('logout-btn'),
+    adoptModal: document.getElementById('adopt-modal'),
+    closeModal: document.getElementById('close-modal'),
+    cancelAdopt: document.getElementById('cancel-adopt'),
+    adoptForm: document.getElementById('adopt-form'),
+    breadcrumbCatName: document.getElementById('breadcrumb-cat-name')
+  };
+
+  // 初始化页面
+  document.addEventListener('DOMContentLoaded', async () => {
+    await initializePage();
+    loadCatDetail();
+    setupEventListeners();
+  });
+
+  // 初始化页面
+  async function initializePage() {
+    // 检查登录状态
+    const auth = checkAuth();
+    if (auth.isLoggedIn) {
+      state.userInfo = auth.userInfo;
+      updateUserInterface();
+      // 加载用户收藏
+      await loadUserFavorites();
+    } else {
+      updateUserInterface(false);
+    }
+  }
+
+  // 更新用户界面
+  function updateUserInterface(isLoggedIn = true) {
+    if (isLoggedIn && state.userInfo) {
+      elements.userInfoSection.innerHTML = `
+                    <div class="user-greeting">
+                        欢迎！<span class="user-name">${state.userInfo.user_name}</span>
+                    </div>
+                    <div class="login-time">
+                        最后登录：${PageUtils.formatDate(state.userInfo.last_login || new Date(), 'YYYY-MM-DD HH:mm')}
+                    </div>
+                `;
+    } else {
+      elements.userInfoSection.innerHTML = `
+                    <div style="display: flex; gap: 20px; align-items: center;">
+                        <a href="login.html" class="btn-secondary" style="padding: 8px 20px;">
+                            <i class="fas fa-sign-in-alt"></i> 登录
+                        </a>
+                        <a href="register.html" class="btn-modify" style="padding: 8px 20px;">
+                            <i class="fas fa-user-plus"></i> 注册
+                        </a>
+                    </div>
+                `;
+    }
+  }
+
+  // 加载用户收藏
+  async function loadUserFavorites() {
+    try {
+      const response = await api.favorites.getList();
+      if (response.code === 200) {
+        state.userFavorites = response.data.map(fav => fav.cat_id);
+      }
+    } catch (error) {
+      console.error('加载收藏失败:', error);
+    }
+  }
+
+  // 获取URL参数中的猫咪ID
+  function getCatIdFromUrl() {
+    const urlParams = new URLSearchParams(window.location.search);
+    return urlParams.get('id');
+  }
+
+  // 加载猫咪详情
+  async function loadCatDetail() {
+    state.catId = getCatIdFromUrl();
+
+    if (!state.catId) {
+      showNoCat();
+      return;
+    }
+
+    PageUtils.showLoading('加载猫咪信息...');
+
+    try {
+      const response = await api.cats.getDetail(state.catId);
+
+      if (response.code === 200) {
+        state.catInfo = response.data;
+        state.isFavorite = state.userFavorites.includes(state.catInfo.cat_id);
+
+        // 更新页面标题
+        document.title = `${state.catInfo.cat_name} - 猫咪详情 - 猫咪领养系统`;
+        elements.breadcrumbCatName.textContent = state.catInfo.cat_name;
+
+        renderCatDetail();
+      } else {
+        throw new Error(response.message);
+      }
+    } catch (error) {
+      console.error('加载猫咪详情失败:', error);
+      PageUtils.showMessage(`加载失败: ${error.message}`, 'error');
+      showNoCat();
+    } finally {
+      PageUtils.hideLoading();
+    }
+  }
+
+  // 渲染猫咪详情
+  function renderCatDetail() {
+    if (!state.catInfo) return;
+
+    const cat = state.catInfo;
+
+    // 状态处理
+    let statusClass, statusText;
+    switch(cat.adoption_status) {
+      case '待领养':
+        statusClass = 'status-available';
+        statusText = '待领养';
+        break;
+      case '已领养':
+        statusClass = 'status-adopted';
+        statusText = '已领养';
+        break;
+      case '审核中':
+        statusClass = 'status-review';
+        statusText = '审核中';
+        break;
+      default:
+        statusClass = 'status-available';
+        statusText = '待领养';
+    }
+
+    // 构建领养按钮
+    let adoptButton = '';
+    if (cat.adoption_status === '待领养') {
+      adoptButton = `
+                    <button class="adopt-btn" id="adopt-btn">
+                        <i class="fas fa-home"></i> 申请领养
+                    </button>
+                `;
+    } else if (cat.adoption_status === '审核中') {
+      adoptButton = `
+                    <button class="adopt-btn" disabled>
+                        <i class="fas fa-clock"></i> 审核中
+                    </button>
+                `;
+    } else if (cat.adoption_status === '已领养') {
+      adoptButton = `
+                    <button class="adopt-btn" disabled>
+                        <i class="fas fa-check"></i> 已领养
+                    </button>
+                `;
+    }
+
+    // 收藏按钮
+    const favoriteIcon = state.isFavorite ? 'fas fa-heart' : 'far fa-heart';
+    const favoriteClass = state.isFavorite ? 'active' : '';
+    const favoriteText = state.isFavorite ? '已收藏' : '收藏';
+
+    elements.catDetailContent.innerHTML = `
+                <div class="cat-detail-card">
+                    <div class="cat-header">
+                        <div>
+                            <div class="cat-title">
+                                ${cat.cat_name}
+                                <span class="status-badge ${statusClass}">${statusText}</span>
+                            </div>
+                            <div class="cat-meta">
+                                <span><i class="fas fa-dna"></i> ${cat.breed}</span>
+                                <span><i class="fas fa-birthday-cake"></i> ${cat.cat_age}</span>
+                                <span><i class="fas fa-venus-mars"></i> ${cat.cat_gender}</span>
+                            </div>
+                        </div>
+                        <div class="cat-status">
+                            <i class="fas fa-heart"></i> ${cat.adoption_status}
+                        </div>
+                    </div>
+
+                    <div class="cat-content">
+                        <div class="cat-images">
+                            <img src="${cat.primary_photo || 'images/default-cat.jpg'}"
+                                 alt="${cat.cat_name}" class="main-image"
+                                 onerror="this.src='images/default-cat.jpg'">
+                            <div class="image-gallery" id="image-gallery">
+                                <!-- 图片缩略图可以在这里添加 -->
+                            </div>
+                        </div>
+
+                        <div class="cat-info">
+                            <div class="info-section">
+                                <h3 class="section-title">
+                                    <i class="fas fa-info-circle"></i> 基本信息
+                                </h3>
+                                <div class="info-grid">
+                                    <div class="info-item">
+                                        <span class="info-label">猫咪ID</span>
+                                        <span class="info-value">${cat.cat_id}</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">品种</span>
+                                        <span class="info-value">${cat.breed}</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">年龄</span>
+                                        <span class="info-value">${cat.cat_age}</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">性别</span>
+                                        <span class="info-value">${cat.cat_gender}</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">绝育情况</span>
+                                        <span class="info-value">${cat.is_neutered}</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">疫苗接种</span>
+                                        <span class="info-value">${cat.vaccination}</span>
+                                    </div>
+                                </div>
+                                <div class="info-tags">
+                                    <span class="info-tag">${cat.is_neutered}</span>
+                                    <span class="info-tag">${cat.vaccination}</span>
+                                </div>
+                            </div>
+
+                            <div class="info-section">
+                                <h3 class="section-title">
+                                    <i class="fas fa-heartbeat"></i> 健康状况
+                                </h3>
+                                <div class="story-content">${cat.health_status || '健康状态良好'}</div>
+                            </div>
+
+                            <div class="info-section">
+                                <h3 class="section-title">
+                                    <i class="fas fa-star"></i> 性格特点
+                                </h3>
+                                <div class="story-content">${cat.personality || '性格温顺，亲人可爱'}</div>
+                            </div>
+
+                            ${cat.rescue_story ? `
+                                <div class="info-section">
+                                    <h3 class="section-title">
+                                        <i class="fas fa-book-medical"></i> 救助故事
+                                    </h3>
+                                    <div class="story-content">${cat.rescue_story}</div>
+                                </div>
+                            ` : ''}
+
+                            ${cat.adoption_requirements ? `
+                                <div class="info-section">
+                                    <h3 class="section-title">
+                                        <i class="fas fa-clipboard-check"></i> 领养条件
+                                    </h3>
+                                    <div class="requirements-content">${cat.adoption_requirements}</div>
+                                </div>
+                            ` : ''}
+
+                            <div class="cat-actions">
+                                ${state.userInfo ? `
+                                    <button class="favorite-btn ${favoriteClass}" id="favorite-btn">
+                                        <i class="${favoriteIcon}"></i> ${favoriteText}
+                                    </button>
+                                ` : ''}
+                                ${adoptButton}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+    // 添加事件监听器
+    if (document.getElementById('adopt-btn')) {
+      document.getElementById('adopt-btn').addEventListener('click', openAdoptModal);
+    }
+
+    if (document.getElementById('favorite-btn')) {
+      document.getElementById('favorite-btn').addEventListener('click', toggleFavorite);
+    }
+  }
+
+  // 显示无猫咪信息
+  function showNoCat() {
+    elements.catDetailContent.innerHTML = `
+                <div class="no-cat">
+                    <i class="fas fa-cat"></i>
+                    <h2>找不到猫咪信息</h2>
+                    <p>该猫咪可能已被领养或暂时不可用</p>
+                    <a href="main.html" class="btn-primary" style="display: inline-flex; margin-top: 20px;">
+                        <i class="fas fa-paw"></i> 浏览更多猫咪
+                    </a>
+                </div>
+            `;
+  }
+
+  // 切换收藏
+  async function toggleFavorite() {
+    if (!state.userInfo) {
+      PageUtils.showMessage('请先登录后再收藏', 'info');
+      setTimeout(() => {
+        window.location.href = 'login.html';
+      }, 1500);
+      return;
+    }
+
+    const button = document.getElementById('favorite-btn');
+    const icon = button.querySelector('i');
+
+    try {
+      if (state.isFavorite) {
+        // 取消收藏
+        await api.favorites.remove(state.catId);
+        button.classList.remove('active');
+        icon.classList.remove('fas');
+        icon.classList.add('far');
+        button.innerHTML = '<i class="far fa-heart"></i> 收藏';
+        state.isFavorite = false;
+        PageUtils.showMessage('已取消收藏', 'success');
+      } else {
+        // 添加收藏
+        await api.favorites.add({ cat_id: parseInt(state.catId) });
+        button.classList.add('active');
+        icon.classList.remove('far');
+        icon.classList.add('fas');
+        button.innerHTML = '<i class="fas fa-heart"></i> 已收藏';
+        state.isFavorite = true;
+        PageUtils.showMessage('收藏成功', 'success');
+      }
+    } catch (error) {
+      console.error('收藏操作失败:', error);
+      PageUtils.showMessage(`操作失败: ${error.message}`, 'error');
+    }
+  }
+
+  // 打开领养申请模态框
+  function openAdoptModal() {
+    if (!state.userInfo) {
+      PageUtils.showMessage('请先登录后再申请领养', 'info');
+      setTimeout(() => {
+        window.location.href = 'login.html';
+      }, 1500);
+      return;
+    }
+
+    document.getElementById('apply-cat-id').value = state.catId;
+    document.getElementById('apply-cat-name').value = state.catInfo.cat_name;
+    document.getElementById('modal-cat-name').value = state.catInfo.cat_name;
+    document.getElementById('user-tele').value = state.userInfo.user_tele || '';
+
+    elements.adoptModal.classList.add('active');
+  }
+
+  // 关闭领养申请模态框
+  function closeAdoptModal() {
+    elements.adoptModal.classList.remove('active');
+    elements.adoptForm.reset();
+  }
+
+  // 提交领养申请
+  async function submitAdoptForm(e) {
+    e.preventDefault();
+
+    const formData = {
+      cat_id: parseInt(state.catId),
+      user_location: document.getElementById('user-location').value.trim(),
+      user_experience: document.getElementById('user-experience').value.trim(),
+      user_motivation: document.getElementById('user-motivation').value.trim(),
+      user_tele: document.getElementById('user-tele').value.trim() || state.userInfo.user_tele
+    };
+
+    // 验证表单
+    if (!formData.user_location || !formData.user_experience || !formData.user_motivation) {
+      PageUtils.showMessage('请填写所有必填字段', 'error');
+      return;
+    }
+
+    PageUtils.showLoading('提交申请中...');
+
+    try {
+      const response = await api.adopt.apply(formData);
+
+      if (response.code === 200) {
+        PageUtils.showMessage('领养申请提交成功！我们会尽快与您联系。', 'success');
+        closeAdoptModal();
+
+        // 重新加载猫咪详情
+        await loadCatDetail();
+      } else {
+        throw new Error(response.message);
+      }
+    } catch (error) {
+      console.error('提交申请失败:', error);
+      PageUtils.showMessage(`申请失败: ${error.message}`, 'error');
+    } finally {
+      PageUtils.hideLoading();
+    }
+  }
+
+  // 设置事件监听器
+  function setupEventListeners() {
+    // 模态框
+    elements.closeModal.addEventListener('click', closeAdoptModal);
+    elements.cancelAdopt.addEventListener('click', closeAdoptModal);
+
+    // 点击模态框背景关闭
+    elements.adoptModal.addEventListener('click', (e) => {
+      if (e.target === elements.adoptModal) {
+        closeAdoptModal();
+      }
+    });
+
+    // 领养申请表单
+    elements.adoptForm.addEventListener('submit', submitAdoptForm);
+
+    // 退出登录
+    elements.logoutBtn.addEventListener('click', async (e) => {
+      e.preventDefault();
+
+      if (confirm('确定要退出登录吗？')) {
+        try {
+          await api.user.logout();
+        } catch (error) {
+          console.error('退出请求失败:', error);
+        } finally {
+          // 清除本地存储
+          localStorage.removeItem('userInfo');
+          localStorage.removeItem('token');
+          localStorage.removeItem('admin_token');
+          localStorage.removeItem('adminInfo');
+
+          PageUtils.showMessage('已退出登录', 'success');
+          setTimeout(() => {
+            window.location.reload();
+          }, 1000);
+        }
+      }
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,598 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <title>猫咪领养系统 - 登录</title>
+  <style type="text/css">
+    /* 原有样式保持不变 */
+    body,td,th {
+      color: #000000;
+      font-family: "微软雅黑";
+      font-size: 36px;
+    }
+    body {
+      margin-right: 2px;
+      background-color: #F5FDFF;
+      background-image: url(image/cat_background.png);
+      background-repeat: no-repeat;
+      background-size: 100%;
+      font-family: "微软雅黑";
+    }
+    .欢迎登录猫咪领养系统 {
+      color: #000;
+    }
+    .带我回家 {
+      font-size: 24px;
+      border-top-style: double;
+      border-right-style: double;
+      border-bottom-style: double;
+      border-left-style: double;
+      font-family: "微软雅黑";
+      color: #FFF;
+    }
+
+    .带我回家:hover {
+      background-color: #FF9 !important;
+      color: #333 !important;
+      cursor: pointer;
+    }
+
+    th.带我回家:hover {
+      background-color: #FF9 !important;
+      color: #633 !important;
+    }
+    .边栏2 {
+      font-size: 24px;
+      font-style: normal;
+      font-weight: normal;
+      border-top-style: none;
+      border-right-style: none;
+      border-bottom-style: none;
+      border-left-style: none;
+      color: #000;
+      padding-bottom: 2px;
+    }
+    .边栏 {
+      color: #000;
+      text-align: center;
+    }
+    .边栏 {
+      font-size: medium;
+    }
+    .边栏 {
+      font-size: 18px;
+    }
+    .边栏 {
+      font-size: 36px;
+    }
+    .边栏 {
+      font-size: 24px;
+      text-align: center;
+    }
+    .边栏1 {
+      color: #8B8B8B;
+    }
+    .边栏2 {
+      text-align: center;
+    }
+    .line {
+    }
+    .table边栏 {
+      border-top-style: dotted;
+      border-right-style: dotted;
+      border-bottom-style: dotted;
+      border-left-style: dotted;
+    }
+    .边栏2 .边栏2 {
+      font-weight: bold;
+      text-align: center;
+    }
+    .边栏2 .line .line {
+      font-size: 16px;
+    }
+
+    .用户信息表 {
+      border: none !important;
+      border-collapse: collapse !important;
+      background-color: white !important;
+    }
+
+    .用户信息表 table {
+      border: none !important;
+    }
+
+    .用户信息表 th {
+      border: none !important;
+      background-color: white !important;
+    }
+
+    .用户信息表 .边栏 {
+      font-size: 24px !important;
+      font-weight: bold !important;
+      color: #008ACC !important;
+    }
+
+    .用户信息表 .边栏1 {
+      color: #8B8B8B !important;
+      font-size: 18px !important;
+    }
+
+    .用户信息表 .line {
+      color: #E0E0E0 !important;
+      font-size: 16px !important;
+      letter-spacing: -1px !important;
+    }
+
+    .用户信息表 .边栏2 {
+      font-size: 24px !important;
+      color: #000 !important;
+      cursor: pointer !important;
+    }
+
+    .用户信息表 .边栏2:hover {
+      color: #3399FF !important;
+      background-color: #F0F9FF !important;
+    }
+
+    .中间1 {
+      font-size: 36px;
+      font-family: "微软雅黑";
+      text-align: left;
+    }
+    .中间2 {
+      color: #000000;
+      text-align: center;
+      font-size: 18px;
+    }
+    .中间3 {
+      text-align: right;
+      color: #000000;
+      font-size: 24px;
+    }
+    .中间4 {
+      font-size: 16px;
+    }
+    .中间4 {
+      font-size: 18px;
+    }
+
+    .猫咪表格 {
+      border-collapse: collapse !important;
+      border: 2px solid #66CCFF !important;
+      background-color: white !important;
+    }
+
+    .猫咪表格 th {
+      border: 1px solid #66CCFF !important;
+      padding: 15px 10px !important;
+      text-align: center !important;
+      font-size: 20px !important;
+      color: #008ACC !important;
+      background-color: #F0F9FF !important;
+      font-weight: bold !important;
+    }
+
+    .猫咪表格 td {
+      border: 1px solid #66CCFF !important;
+      padding: 15px 10px !important;
+      text-align: center !important;
+      font-size: 18px !important;
+      color: #000000 !important;
+      background-color: white !important;
+    }
+
+    .猫咪表格 td:last-child {
+      color: #66CCFF !important;
+      font-weight: bold !important;
+    }
+    .边栏2 {
+      color: #09F;
+    }
+    .边栏2 {
+      color: #06F;
+    }
+    .下一页 {
+      font-size: 16px;
+    }
+    .下一页 {
+      font-size: 18px;
+    }
+    .标题 {
+      font-size: 60px;
+      font-family: "华文行楷";
+      color: #000099;
+      font-weight: normal;
+    }
+    @keyframes wordJump {
+      0% { opacity: 0; transform: translateY(30px) scale(0.8); }
+      70% { transform: translateY(-15px) scale(1.1); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .word-item {
+      display: inline-block;
+      margin: 0 5px;
+      animation: wordJump 0.6s ease forwards;
+      opacity: 0;
+    }
+    .滚动链接 {
+      font-size: 36px;
+      font-family: "楷体";
+      color: #3366FF;
+    }
+    .滚动链接 {
+      font-size: 36px;
+      font-family: "微软雅黑";
+      color: #000000;
+    }
+    .标题 {
+      color: #006595;
+      font-family: "华文行楷";
+      text-align: center;
+    }
+    .表单格子 {
+      font-size: x-large;
+      font-family: "微软雅黑";
+      padding: 5px 10px;
+      border: 2px solid #66CCFF;
+      border-radius: 5px;
+    }
+    #form3 {
+      font-size: 14px;
+    }
+    #form3 #form3 {
+      font-size: 18px;
+      font-family: "微软雅黑";
+    }
+    /* 新增提示信息样式 */
+    .error提示 {
+      color: #FF3333;
+      font-size: 24px;
+      text-align: center;
+      margin: 10px 0;
+      height: 30px;
+    }
+    .success提示 {
+      color: #00CC66;
+      font-size: 24px;
+      text-align: center;
+      margin: 10px 0;
+      height: 30px;
+    }
+  .角色选择 {
+	font-family: "楷体";
+	font-size: 24px;
+	font-weight: bold;
+}
+  </style>
+</head>
+
+<body>
+<table width="800" border="0">
+  <tr>
+    <th width="800" scope="col"><img src="image/标题背景.jpg" width="1600" height="199"  /></th>
+  </tr>
+</table>
+<table width="1600" border="0">
+  <tr>
+    <td>&nbsp;</td>
+  </tr>
+</table>
+<table width="1600" border="0">
+  <tr>
+    <td class="标题" id="title-container"></td>
+  </tr>
+</table>
+
+<!-- 错误提示行 -->
+<table width="1600" border="0">
+  <tr>
+    <td class="error提示" id="error提示"></td>
+  </tr>
+</table>
+
+<table width="1600" border="0">
+  <tr>
+    <td height="83" colspan="7"><h2 class="标题">登 录</h2></td>
+  </tr>
+  <tr>
+    <td width="340" height="50" valign="bottom">&nbsp;</td>
+    <td colspan="2" valign="bottom" style="text-align: right; font-family: '楷体';">用户账号：</td>
+    <td height="50" colspan="3" valign="bottom"><label for="userID"></label>
+      <input name="userID" type="text" class="表单格子" id="userID" value="" /></td>
+    <td width="538" height="50" valign="bottom">&nbsp;</td>
+  </tr>
+  <tr>
+    <td class="滚动链接">&nbsp;</td>
+    <td colspan="2" class="滚动链接" style="text-align: right; font-family: '楷体';">密码：</td>
+    <td colspan="3" class="滚动链接"><input name="userID2" type="password" class="表单格子" id="psw" value="" /></td>
+    <td class="滚动链接">&nbsp;</td>
+  </tr>
+
+  <tr>
+    <td style="font-size: 24px; color: #000; padding: 10px 0;">&nbsp;</td>
+    <td colspan="2" align="right" style="font-size: 24px; color: #000; padding: 10px 0;"><span class="滚动链接" style="text-align: right; font-family: '楷体';">登录角色：</span></td>
+    <td colspan="3" style="font-size: 24px; color: #000; padding: 10px 0;"><form id="form1" name="form1" method="post" action="">
+      <table width="200">
+        <tr>
+          <td><label>
+            <input type="radio" name="RadioGroup1" value="user" id="RadioGroup1_0" />
+            <span class="角色选择">普通用户</span></label></td>
+        </tr>
+        <tr>
+          <td><label>
+            <input type="radio" name="RadioGroup1" value="admin" id="RadioGroup1_1" />
+            <span class="角色选择">管理员</span></label></td>
+        </tr>
+      </table>
+    </form></td>
+    <td style="font-size: 24px; color: #000; padding: 10px 0;">&nbsp;</td>
+  </tr>
+  <tr>
+    <td style="font-size: 24px; color: #000; padding: 10px 0;">&nbsp;</td>
+    <td style="font-size: 24px; color: #000; padding: 10px 0;">&nbsp;</td>
+    <td style="font-size: 24px; color: #000; padding: 10px 0;">&nbsp;</td>
+    <td style="font-size: 24px; color: #000; padding: 10px 0;"><form id="form3" name="form3" method="post" action="">
+      <input type="checkbox" name="remembme" id="remembme" />
+      <span id="form3">记住我</span>
+    </form></td>
+    <td colspan="2" style="font-size: 24px; color: #000; padding: 10px 0;">&nbsp;</td>
+    <td style="font-size: 24px; color: #000; padding: 10px 0;">&nbsp;</td>
+  </tr>
+  <tr>
+    <td style="font-size: 24px; color: #000; padding: 10px 0;">&nbsp;</td>
+    <td width="300" style="font-size: 24px; color: #000; padding: 10px 0;">&nbsp;</td>
+    <td width="70" style="font-size: 24px; color: #000; padding: 10px 0;">&nbsp;</td>
+    <td width="92" style="font-size: 24px; color: #000; padding: 10px 0;">
+      <!-- 移除了form标签，直接使用按钮 -->
+      <input name="login2" type="button" class="表单格子" id="login2" value="登录" onclick="handleLogin(event)" />
+    </td>
+    <td width="133" style="font-size: 24px; color: #000; padding: 10px 0;">
+      <!-- 移除了form标签，直接使用按钮 -->
+      <input name="reset" type="button" class="表单格子" id="reset" value="重置" onclick="resetForm()" />
+    </td>
+    <td width="97" style="font-size: 24px; color: #000; padding: 10px 0;">&nbsp;</td>
+    <td style="font-size: 24px; color: #000; padding: 10px 0;">&nbsp;</td>
+  </tr>
+  <tr>
+    <td style="font-size: 24px; color: #000; padding: 10px 0; font-weight: bold; font-family: '微软雅黑';"><span style="text-align: center"></span></td>
+    <td style="font-size: 24px; color: #000; padding: 10px 0; font-weight: bold; font-family: '微软雅黑';">&nbsp;</td>
+    <td style="font-size: 24px; color: #000; padding: 10px 0; font-weight: bold; font-family: '微软雅黑';">&nbsp;</td>
+    <td colspan="2" style="font-size: 24px; color: #000; padding: 10px 0; font-weight: bold; font-family: '微软雅黑';">没有账号？<a href="register.html">点我注册</a></td>
+    <td style="font-size: 24px; color: #000; padding: 10px 0; font-weight: bold; font-family: '微软雅黑';">&nbsp;</td>
+    <td style="font-size: 24px; color: #000; padding: 10px 0; font-weight: bold; font-family: '微软雅黑';">&nbsp;</td>
+  </tr>
+
+</table>
+<table width="1600" border="0">
+  <tr>
+    <td height="82">&nbsp;</td>
+  </tr>
+</table>
+
+<!-- 引入api.js -->
+<script src="api.js"></script>
+
+<script type="text/javascript">
+  // 标题动画
+  var titleText = "欢迎使用猫咪领养系统！";
+  var titleContainer = document.getElementById("title-container");
+  for (var i = 0; i < titleText.length; i++) {
+    var word = document.createElement("span");
+    word.className = "word-item";
+    word.textContent = titleText[i];
+    word.style.animationDelay = i * 0.1 + "s";
+    titleContainer.appendChild(word);
+  }
+
+  // 检查是否已登录
+  document.addEventListener('DOMContentLoaded', function() {
+    const token = localStorage.getItem('token');
+    if (token) {
+      showMessage('您已登录，正在跳转到主页...', 'success');
+      setTimeout(() => {
+        window.location.href = 'main.html';
+      }, 1000);
+    }
+
+    // 填充上次登录的用户名
+    const lastUserId = localStorage.getItem('last_user_id');
+    if (lastUserId) {
+      document.getElementById('userID').value = lastUserId;
+    }
+  });
+
+  // 显示消息
+  function showMessage(message, type) {
+    var errorElement = document.getElementById('error提示');
+    errorElement.textContent = message;
+    errorElement.className = type === 'success' ? 'success提示' : 'error提示';
+  }
+
+  // 重置表单
+  function resetForm() {
+    document.getElementById('userID').value = '';
+    document.getElementById('psw').value = '';
+    document.getElementById('remembme').checked = false;
+    showMessage('', '');
+  }
+
+  // // 登录处理函数 - 使用API验证
+  // async function handleLogin(event) {
+  //   // 阻止表单提交和页面刷新
+  //   if (event) {
+  //     event.preventDefault();
+  //     event.stopPropagation();
+  //   }
+  //
+  //   var username = document.getElementById('userID').value.trim();
+  //   var password = document.getElementById('psw').value.trim();
+  //   var rememberMe = document.getElementById('remembme').checked;
+  //   var loginBtn = document.getElementById('login2');
+  //
+  //   // 清除之前的提示
+  //   showMessage('', '');
+  //
+  //   // 简单验证
+  //   if (!username) {
+  //     showMessage("请输入用户ID", 'error');
+  //     return false; // 阻止默认行为
+  //   }
+  //
+  //   if (!password) {
+  //     showMessage("请输入密码", 'error');
+  //     return false; // 阻止默认行为
+  //   }
+  //
+  //   // 保存用户ID
+  //   localStorage.setItem('last_user_id', username);
+  //
+  //   // 显示加载状态
+  //   var originalText = loginBtn.value;
+  //   loginBtn.value = '登录中...';
+  //   loginBtn.disabled = true;
+  //
+  //   try {
+  //     // 使用API登录
+  //     const response = await api.user.login({
+  //       user_id: username,
+  //       user_psw: password
+  //     });
+  //
+  //     if (response.code === 200) {
+  //       // 保存Token和用户信息
+  //       localStorage.setItem('token', response.data.token);
+  //       localStorage.setItem('userInfo', JSON.stringify(response.data.user));
+  //
+  //       // 如果勾选记住我，保存到Cookie
+  //       if (rememberMe) {
+  //         document.cookie = `remember_token=${response.data.token}; max-age=2592000; path=/`; // 30天
+  //       }
+  //
+  //       // 显示成功消息
+  //       showMessage('登录成功！正在跳转...', 'success');
+  //
+  //       // 跳转到主页
+  //       setTimeout(() => {
+  //         window.location.href = 'main.html';
+  //       }, 1000);
+  //     } else {
+  //       throw new Error(response.message || '登录失败');
+  //     }
+  //   } catch (error) {
+  //     console.error('登录失败:', error);
+  //
+  //     var errorMessage = error.message;
+  //
+  //     // 根据错误类型提供更友好的提示
+  //     if (error.message.includes('用户不存在')) {
+  //       errorMessage = '用户ID不存在，请检查或注册新账号';
+  //       // 清空用户名框
+  //       document.getElementById('userID').value = '';
+  //       document.getElementById('userID').focus();
+  //     } else if (error.message.includes('密码错误')) {
+  //       errorMessage = '密码错误，请重新输入';
+  //       // 清空密码框
+  //       document.getElementById('psw').value = '';
+  //       document.getElementById('psw').focus();
+  //     } else if (error.message.includes('网络') || error.message.includes('连接') || error.message.includes('请求失败')) {
+  //       errorMessage = '网络连接失败，请检查网络后重试';
+  //     } else {
+  //       errorMessage = `登录失败: ${error.message}`;
+  //     }
+  //
+  //     showMessage(errorMessage, 'error');
+  //   } finally {
+  //     // 恢复按钮状态
+  //     loginBtn.value = originalText;
+  //     loginBtn.disabled = false;
+  //   }
+  //
+  //   return false; // 防止默认行为
+  // }
+
+  // 登录处理函数 - 支持用户/管理员双入口
+  async function handleLogin(event) {
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+
+    const username  = document.getElementById('userID').value.trim();
+    const password  = document.getElementById('psw').value.trim();
+    const rememberMe = document.getElementById('remembme').checked;
+    const loginBtn   = document.getElementById('login2');
+
+    // 取角色
+    const role = document.querySelector('input[name="RadioGroup1"]:checked');
+    if (!role) {
+      showMessage('请选择登录角色（用户/管理员）', 'error');
+      return false;
+    }
+    const isAdmin = role.value === 'admin';
+
+    showMessage('', '');
+    if (!username) { showMessage('请输入账号', 'error'); return false; }
+    if (!password) { showMessage('请输入密码', 'error'); return false; }
+
+    localStorage.setItem('last_user_id', username);
+
+    loginBtn.value = '登录中...';
+    loginBtn.disabled = true;
+
+    try {
+      // 不同角色调用不同接口
+      const res = isAdmin
+              ? await api.admin.login({ admin_id: username, admin_psw: password })
+              : await api.user.login({ user_id: username, user_psw: password });
+
+      if (res.code === 200) {
+        const tokenKey = isAdmin ? 'admin_token' : 'token';
+        const infoKey  = isAdmin ? 'adminInfo'  : 'userInfo';
+        //const jumpTo   = isAdmin ? 'admin/cats_manage.html' : 'main.html';
+        const jumpTo   = isAdmin ? 'cat_manage.html' : 'main.html';
+
+        localStorage.setItem(tokenKey, res.data.token);
+        localStorage.setItem(infoKey, JSON.stringify(res.data.user || res.data.admin));
+
+        if (rememberMe) {
+          document.cookie = `${tokenKey}=${res.data.token}; max-age=2592000; path=/`;
+        }
+
+        showMessage('登录成功！正在跳转...', 'success');
+        setTimeout(() => { window.location.href = jumpTo; }, 1000);
+      } else {
+        throw new Error(res.message || '登录失败');
+      }
+    } catch (err) {
+      console.error('登录失败:', err);
+      let msg = err.message;
+      if (msg.includes('不存在')) msg = '账号不存在，请检查';
+      else if (msg.includes('密码')) msg = '密码错误';
+      else if (msg.includes('网络') || msg.includes('连接')) msg = '网络异常，请稍后重试';
+      showMessage(msg, 'error');
+    } finally {
+      loginBtn.value = '登录';
+      loginBtn.disabled = false;
+    }
+    return false;
+  }
+
+
+  // 为输入框添加回车键登录功能
+  document.getElementById('userID').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+      e.preventDefault(); // 阻止表单提交
+      handleLogin(e);
+    }
+  });
+
+  document.getElementById('psw').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+      e.preventDefault(); // 阻止表单提交
+      handleLogin(e);
+    }
+  });
+</script>
+</p>
+</body>
+</html>

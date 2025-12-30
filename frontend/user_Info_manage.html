@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人信息管理 - 猫咪领养系统</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ======== 与原文件相同，仅删掉“账户设置”相关样式 ======== */
+    .password-field{position:relative;display:flex;align-items:center;}
+    .password-toggle{position:absolute;right:10px;background:none;border:none;color:#666;cursor:pointer;padding:0;font-size:16px;}
+    .btn-danger{background:#ff6699;color:white;border:none;}
+    .btn-danger:hover{background:#ff3366;}
+    .avatar-image{width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid #F0F9FF;margin-bottom:15px;}
+    .upload-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 15px;background:#F0F9FF;color:#66CCFF;border:1px solid #66CCFF;border-radius:20px;font-size:14px;cursor:pointer;transition:all .3s ease;}
+    .upload-btn:hover{background:#E0F0FF;}
+    .profile-page{background:linear-gradient(135deg,#F5FDFF 0%,#E0F0FF 100%);min-height:100vh;}
+    .profile-container{max-width:1200px;margin:0 auto;padding:20px;}
+    .profile-header{margin-bottom:30px;}
+    .profile-header h1{font-size:32px;color:#333;margin-bottom:10px;display:flex;align-items:center;gap:15px;}
+    .profile-subtitle{color:#666;font-size:18px;}
+    .profile-content{display:grid;grid-template-columns:300px 1fr;gap:30px;}
+    @media(max-width:768px){.profile-content{grid-template-columns:1fr;}}
+    .profile-sidebar{background:white;border-radius:15px;padding:30px;box-shadow:0 5px 20px rgba(0,0,0,.05);}
+    .user-avatar-large{text-align:center;margin-bottom:30px;}
+    #user-name-display{font-size:20px;font-weight:bold;margin-bottom:5px;}
+    #user-level{color:#FF6699;font-weight:bold;}
+    .profile-menu{list-style:none;margin-top:30px;}
+    .menu-item{margin-bottom:10px;}
+    .menu-link{display:flex;align-items:center;gap:15px;padding:15px;color:#666;text-decoration:none;border-radius:10px;transition:all .3s ease;}
+    .menu-link:hover,.menu-link.active{background:#F0F9FF;color:#008ACC;}
+    .menu-icon{font-size:20px;width:24px;text-align:center;}
+    .profile-main{background:white;border-radius:15px;padding:40px;box-shadow:0 5px 20px rgba(0,0,0,.05);}
+    .section-title{font-size:24px;color:#333;margin-bottom:30px;padding-bottom:15px;border-bottom:2px solid #F0F9FF;}
+    .form-section{margin-bottom:40px;}
+    .form-row{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-bottom:20px;}
+    @media(max-width:768px){.form-row{grid-template-columns:1fr;}}
+    .form-group{margin-bottom:20px;}
+    .form-label{display:block;margin-bottom:8px;font-weight:bold;color:#333;}
+    .form-control{width:100%;padding:12px 15px;border:2px solid #E0F0FF;border-radius:8px;font-size:16px;transition:all .3s ease;}
+    .form-control:focus{outline:none;border-color:#66CCFF;box-shadow:0 0 0 3px rgba(102,204,255,.1);}
+    .form-control[readonly]{background:#F8FDFF;color:#666;}
+    .hint-text{font-size:14px;color:#999;margin-top:5px;}
+    .action-buttons{display:flex;gap:15px;margin-top:30px;}
+    .btn-edit,.btn-save,.btn-cancel{padding:12px 25px;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer;transition:all .3s ease;display:flex;align-items:center;gap:8px;border:none;}
+    .btn-edit{background:#66CCFF;color:white;}
+    .btn-edit:hover{background:#3399FF;transform:translateY(-2px);}
+    .btn-save{background:#4CAF50;color:white;}
+    .btn-save:hover{background:#388E3C;transform:translateY(-2px);}
+    .btn-cancel{background:white;color:#666;border:2px solid #E0E0E0;}
+    .btn-cancel:hover{background:#F5F5F5;}
+    .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:30px;}
+    .stat-card{background:#F8FDFF;padding:20px;border-radius:10px;text-align:center;border-left:4px solid #66CCFF;}
+    .stat-number{font-size:32px;font-weight:bold;color:#008ACC;margin-bottom:5px;}
+    .stat-label{font-size:14px;color:#666;}
+    .modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);z-index:9999;justify-content:center;align-items:center;}
+    .modal.active{display:flex;}
+    .modal-content{background:white;border-radius:15px;padding:30px;width:90%;max-width:400px;animation:modalSlideIn .3s ease;}
+    @keyframes modalSlideIn{from{transform:translateY(-50px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+    .password-strength{height:4px;background:#E0E0E0;border-radius:2px;margin-top:10px;overflow:hidden;}
+    .strength-meter{height:100%;width:0;transition:all .3s ease;border-radius:2px;}
+    .strength-weak{background:#FF6699;width:33%;}
+    .strength-medium{background:#FF9966;width:66%;}
+    .strength-strong{background:#66CC66;width:100%;}
+    .strength-text{font-size:12px;color:#999;margin-top:5px;text-align:right;}
+    .error-message{color:#FF6699;font-size:14px;margin-top:5px;display:none;}
+    .form-control.invalid{border-color:#FF6699;}
+    .form-control.invalid+.error-message{display:block;}
+    .tab-content{display:none;}
+    .tab-content.active{display:block;}
+    .security-tips{background:#FFF8E1;border-left:4px solid #FFA726;padding:15px;border-radius:8px;margin-top:20px;}
+    .security-tips h4{color:#F57F17;margin-bottom:10px;}
+    .security-tips ul{margin:0;padding-left:20px;color:#666;font-size:14px;}
+  </style>
+</head>
+<body class="profile-page">
+
+<!-- 顶部横幅 -->
+<div class="top-banner">
+  <img src="image/标题背景.jpg" alt="猫咪领养系统" id="banner-image">
+</div>
+
+<!-- 信息栏 -->
+<div class="info-bar">
+  <div class="container">
+    <div class="info-content">
+      <div class="system-name"><i class="fas fa-paw"></i> 猫咪领养系统</div>
+      <div class="contact-info"><i class="fas fa-phone-alt"></i> 救助热线：<strong id="contact-number">400-123-4567</strong></div>
+      <div class="user-info" id="user-info-section"><!-- 动态加载 --></div>
+    </div>
+  </div>
+</div>
+
+<!-- 导航菜单 -->
+<nav class="nav-menu">
+  <div class="container">
+    <ul class="nav-list" id="main-nav">
+      <li class="nav-item"><a href="main.html" class="nav-link"><i class="fas fa-home"></i> 带我回家</a></li>
+
+      <li class="nav-item"><a href="adopt_records.html" class="nav-link"><i class="fas fa-clipboard-list"></i> 领养记录</a></li>
+      <li class="nav-item"><a href="user_Info_manage.html" class="nav-link active"><i class="fas fa-user-cog"></i> 个人信息</a></li>
+      <li class="nav-item"><a href="#" class="nav-link logout-link" id="logout-btn"><i class="fas fa-sign-out-alt"></i> 退出</a></li>
+    </ul>
+  </div>
+</nav>
+
+
+
+<!-- 主体 -->
+<div class="container">
+  <div class="profile-container">
+    <div class="profile-header">
+      <h1><i class="fas fa-user-cog" style="color:#66CCFF;"></i> 个人信息管理</h1>
+      <p class="profile-subtitle">管理您的账户信息和安全设置</p>
+    </div>
+
+    <div class="profile-content">
+      <!-- 侧边栏 -->
+      <aside class="profile-sidebar">
+        <div class="user-avatar-large">
+          <img src="icon/MaterialSymbolsFaceRetouchingNatural.png" alt="用户头像" class="avatar-image" id="user-avatar">
+          <div id="user-name-display"></div>
+          <div id="user-level"><i class="fas fa-heart"></i> 爱心会员</div>
+          <label class="upload-btn" id="upload-avatar-btn">
+            <i class="fas fa-camera"></i> 更换头像
+            <input type="file" accept="image/*" hidden id="avatar-input">
+          </label>
+        </div>
+
+        <ul class="profile-menu">
+          <li><a href="#basic-info" class="menu-link active" data-tab="basic-info"><i class="fas fa-user menu-icon"></i> 基本信息</a></li>
+          <li><a href="#security" class="menu-link" data-tab="security"><i class="fas fa-shield-alt menu-icon"></i> 安全设置</a></li>
+        </ul>
+
+      </aside>
+
+      <!-- 主内容 -->
+      <main class="profile-main">
+        <!-- 基本信息 -->
+        <div id="basic-info" class="tab-content active">
+          <h2 class="section-title">基本信息</h2>
+          <div class="form-section">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">用户ID</label>
+                <input type="text" class="form-control" id="user-id" readonly>
+                <div class="hint-text">注册后不可修改</div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">姓名</label>
+                <div style="display:flex;gap:10px;">
+                  <input type="text" class="form-control" id="user-name" readonly>
+                  <button class="btn-edit" data-field="name"><i class="fas fa-edit"></i> 修改</button>
+                </div>
+                <div class="error-message" id="name-error"></div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">性别</label>
+                <div style="display:flex;gap:10px;">
+                  <select class="form-control" id="user-gender" disabled>
+                    <option value="">请选择性别</option>
+                    <option value="男">男</option>
+                    <option value="女">女</option>
+                  </select>
+                  <button class="btn-edit" data-field="gender"><i class="fas fa-edit"></i> 修改</button>
+                </div>
+                <div class="error-message" id="gender-error"></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">职业</label>
+                <div style="display:flex;gap:10px;">
+                  <select class="form-control" id="user-job" disabled>
+                    <option value="">请选择职业</option>
+                    <option value="学生">学生</option>
+                    <option value="公职人员">公职人员</option>
+                    <option value="无业">无业</option>
+                    <option value="其他">其他</option>
+                  </select>
+                  <button class="btn-edit" data-field="job"><i class="fas fa-edit"></i> 修改</button>
+                </div>
+                <div class="error-message" id="job-error"></div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">联系方式</label>
+                <div style="display:flex;gap:10px;">
+                  <input type="tel" class="form-control" id="user-tele" readonly>
+                  <button class="btn-edit" data-field="tele"><i class="fas fa-edit"></i> 修改</button>
+                </div>
+                <div class="error-message" id="tele-error"></div>
+                <div class="hint-text">用于联系您的手机号码</div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">注册时间</label>
+                <input type="text" class="form-control" id="register-time" readonly>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">最后登录时间</label>
+                <input type="text" class="form-control" id="last-login-time" readonly>
+              </div>
+            </div>
+
+            <div class="action-buttons" id="basic-buttons" style="display:none;">
+              <button class="btn-cancel" id="cancel-edit"><i class="fas fa-times"></i> 取消</button>
+              <button class="btn-save" id="save-changes"><i class="fas fa-save"></i> 保存更改</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 安全设置 -->
+        <div id="security" class="tab-content">
+          <h2 class="section-title">安全设置</h2>
+          <div class="form-section">
+            <h3 style="margin-bottom:20px;color:#333;">修改密码</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">当前密码</label>
+                <div class="password-field">
+                  <input type="password" class="form-control" id="current-password">
+                  <button type="button" class="password-toggle" id="toggle-current-password"><i class="fas fa-eye"></i></button>
+                </div>
+                <div class="error-message" id="current-password-error"></div>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">新密码</label>
+                <div class="password-field">
+                  <input type="password" class="form-control" id="new-password">
+                  <button type="button" class="password-toggle" id="toggle-new-password"><i class="fas fa-eye"></i></button>
+                </div>
+                <div class="password-strength">
+                  <div class="strength-meter" id="password-strength"></div>
+                </div>
+                <div class="strength-text" id="password-strength-text">密码强度：弱</div>
+                <div class="error-message" id="new-password-error"></div>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">确认新密码</label>
+                <div class="password-field">
+                  <input type="password" class="form-control" id="confirm-password">
+                  <button type="button" class="password-toggle" id="toggle-confirm-password"><i class="fas fa-eye"></i></button>
+                </div>
+                <div class="error-message" id="confirm-password-error"></div>
+              </div>
+            </div>
+            <div class="action-buttons">
+              <button class="btn-save" id="change-password-btn"><i class="fas fa-key"></i> 修改密码</button>
+            </div>
+          </div>
+
+          <div class="security-tips">
+            <h4><i class="fas fa-lightbulb"></i> 安全提示</h4>
+            <ul>
+              <li>密码长度至少6位，建议包含字母、数字和特殊字符</li>
+              <li>定期更换密码，确保账户安全</li>
+              <li>不要使用与其他网站相同的密码</li>
+              <li>不要将密码告诉他人</li>
+              <li>登录后请及时退出，特别是在公共设备上</li>
+            </ul>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<!-- 确认模态框 -->
+<div class="modal" id="confirm-modal">
+  <div class="modal-content">
+    <h3 style="margin-bottom:20px;" id="confirm-title"></h3>
+    <p id="confirm-message"></p>
+    <div class="action-buttons" style="margin-top:30px;justify-content:flex-end;">
+      <button class="btn-cancel" id="confirm-cancel">取消</button>
+      <button class="btn-save" id="confirm-ok">确定</button>
+    </div>
+  </div>
+</div>
+
+<!-- 页脚 -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-text"><i class="fas fa-paw"></i> 猫咪领养系统 | 为每一只猫咪寻找温暖的家 <i class="fas fa-paw"></i></div>
+    <div class="footer-contact">© 猫咪救助中心 | 服务热线：400-123-4567
+    </div>
+  </div>
+</footer>
+
+<script src="api.js"></script>
+<script>
+  /* =================  仅保留“基本信息 / 安全设置”  ================= */
+  const state = { userInfo:null, originalData:null, editingField:null, userStats:{adoptCount:0,favoriteCount:0} };
+  const elements = {
+    userInfoSection : document.getElementById('user-info-section'),
+    logoutBtn       : document.getElementById('logout-btn'),
+    userAvatar      : document.getElementById('user-avatar'),
+    userNameDisplay : document.getElementById('user-name-display'),
+    adoptCount      : document.getElementById('adopt-count'),
+    favoriteCount   : document.getElementById('favorite-count'),
+    confirmModal    : document.getElementById('confirm-modal'),
+    confirmTitle    : document.getElementById('confirm-title'),
+    confirmMessage  : document.getElementById('confirm-message'),
+    confirmCancel   : document.getElementById('confirm-cancel'),
+    confirmOk       : document.getElementById('confirm-ok')
+  };
+
+  /* ---------- 初始化 ---------- */
+  document.addEventListener('DOMContentLoaded', async () => {
+    await initializePage();
+    setupEventListeners();
+  });
+
+  async function initializePage(){
+    const auth = checkAuth();
+    if (!auth.isLoggedIn) { PageUtils.showMessage('请先登录','info'); setTimeout(()=> location.href='login.html',1500); return; }
+    state.userInfo = auth.userInfo;  state.originalData = {...auth.userInfo};
+    updateUserInterface();
+    await loadUserProfile();
+    await loadUserStats();
+    setupTabNavigation();   // ★★★  保证在 DOM 生成后执行  ★★★
+  }
+  function updateUserInterface(){
+    elements.userInfoSection.innerHTML = `
+    <div class="user-greeting">欢迎！<span class="user-name">${state.userInfo.user_name}</span></div>
+    <div class="login-time">最后登录：${PageUtils.formatDate(state.userInfo.last_login||new Date(),'YYYY-MM-DD HH:mm')}</div>`;
+    elements.userNameDisplay.textContent = state.userInfo.user_name;
+  }
+  async function loadUserProfile(){
+    try{
+      const res = await api.user.getProfile();
+      if (res.code===200){ state.userInfo=res.data; state.originalData={...res.data}; updateFormFields(); }
+    }catch(e){ PageUtils.showMessage(`加载失败：${e.message}`,'error'); }
+  }
+  function updateFormFields(){
+    const u = state.userInfo;
+    document.getElementById('user-id').value         = u.user_id||'';
+    document.getElementById('user-name').value       = u.user_name||'';
+    document.getElementById('user-gender').value     = u.user_gender||'';
+    document.getElementById('user-job').value        = u.user_job||'';
+    document.getElementById('user-tele').value       = u.user_tele||'';
+    document.getElementById('register-time').value   = u.register_time ? PageUtils.formatDate(u.register_time,'YYYY年MM月DD日') : '';
+    document.getElementById('last-login-time').value = u.last_login ? PageUtils.formatDate(u.last_login,'YYYY年MM月DD日 HH:mm') : '首次登录';
+  }
+  async function loadUserStats(){
+    try{
+      const adopt = await api.user.getAdoptRecords();
+      const fav   = await api.favorites.getList();
+      if (adopt.code===200){ state.userStats.adoptCount = adopt.data.length; elements.adoptCount.textContent = adopt.data.length; }
+      if (fav.code===200)  { state.userStats.favoriteCount = fav.data.length; elements.favoriteCount.textContent = fav.data.length; }
+    }catch(e){ console.error('加载统计失败',e); }
+  }
+
+  /* ---------- 标签切换 ---------- */
+  function setupTabNavigation(){
+    const links = document.querySelectorAll('.menu-link');
+    const panes = document.querySelectorAll('.tab-content');
+    links.forEach(l=>l.addEventListener('click',e=>{
+      e.preventDefault();
+      links.forEach(x=>x.classList.remove('active'));
+      panes.forEach(x=>x.classList.remove('active'));
+      l.classList.add('active');
+      document.getElementById(l.dataset.tab).classList.add('active');
+    }));
+  }
+
+  /* ---------- 事件绑定 ---------- */
+  function setupEventListeners(){
+    /* 基本信息 编辑 / 保存 / 取消 */
+    document.querySelectorAll('.btn-edit').forEach(btn=>btn.addEventListener('click',()=>enableFieldEdit(btn.dataset.field)));
+    document.getElementById('cancel-edit').addEventListener('click',cancelEdit);
+    document.getElementById('save-changes').addEventListener('click',saveChanges);
+
+    /* 密码可见性 + 强度 + 修改 */
+    setupPasswordToggle();
+    document.getElementById('new-password').addEventListener('input',updatePasswordStrength);
+    document.getElementById('change-password-btn').addEventListener('click',changePassword);
+
+    /* 头像上传 */
+    document.getElementById('upload-avatar-btn').addEventListener('click',()=> document.getElementById('avatar-input').click());
+    document.getElementById('avatar-input').addEventListener('change',handleAvatar);
+
+    /* 退出 */
+    elements.logoutBtn.addEventListener('click',doLogout);
+
+    /* 模态框 */
+    elements.confirmCancel.addEventListener('click',()=> elements.confirmModal.classList.remove('active'));
+  }
+
+  /* ---------- 基本信息编辑 ---------- */
+  function enableFieldEdit(field){
+    state.editingField = field;
+    const input = document.getElementById(`user-${field}`);
+    if (input.tagName==='SELECT') input.disabled = false; else input.readOnly = false;
+    input.focus();
+    document.getElementById('basic-buttons').style.display = 'flex';
+  }
+  function cancelEdit(){
+    const field = state.editingField;
+    if (!field) return;
+    const input = document.getElementById(`user-${field}`);
+    if (input.tagName==='SELECT'){ input.disabled = true; input.value = state.originalData[`user_${field}`]; }
+    else { input.readOnly = true; input.value = state.originalData[`user_${field}`]; }
+    input.classList.remove('invalid');
+    document.getElementById(`${field}-error`).textContent = '';
+    document.getElementById('basic-buttons').style.display = 'none';
+    state.editingField = null;
+  }
+  async function saveChanges(){
+    const field = state.editingField;
+    if (!field) return;
+    const input = document.getElementById(`user-${field}`);
+    const value = input.value.trim();
+    const errorBox = document.getElementById(`${field}-error`);
+    let ok = true;
+
+    if (field==='name' && !value){ errorBox.textContent = '姓名不能为空'; ok=false; }
+    if (field==='tele'){
+      if (!value){ errorBox.textContent = '联系方式不能为空'; ok=false; }
+      else if (!/^1[3-9]\d{9}$/.test(value)){ errorBox.textContent = '请输入有效的手机号码'; ok=false; }
+    }
+    if (!ok){ input.classList.add('invalid'); return; }
+
+    input.classList.remove('invalid'); errorBox.textContent = '';
+    PageUtils.showLoading('保存中...');
+    try{
+      const res = await api.user.updateProfile({[`user_${field}`]:value});
+      if (res.code===200){
+        state.userInfo[`user_${field}`] = value;
+        state.originalData[`user_${field}`] = value;
+        if (input.tagName==='SELECT') input.disabled = true; else input.readOnly = true;
+        document.getElementById('basic-buttons').style.display = 'none';
+        state.editingField = null;
+        updateUserInterface();
+        PageUtils.showMessage('保存成功','success');
+      }else throw new Error(res.message);
+    }catch(e){
+      PageUtils.showMessage(`保存失败：${e.message}`,'error');
+    }finally{
+      PageUtils.hideLoading();
+    }
+  }
+
+  /* ---------- 密码 ---------- */
+  function setupPasswordToggle(){
+    ['current','new','confirm'].forEach(p=>{
+      const btn = document.getElementById(`toggle-${p}-password`);
+      const inp = document.getElementById(`${p}-password`);
+      if (!btn||!inp) return;
+      btn.addEventListener('click',()=>{
+        const eye = btn.querySelector('i');
+        if (inp.type==='password'){
+          inp.type = 'text'; eye.classList.remove('fa-eye'); eye.classList.add('fa-eye-slash');
+        }else{
+          inp.type = 'password'; eye.classList.remove('fa-eye-slash'); eye.classList.add('fa-eye');
+        }
+      });
+    });
+  }
+  function updatePasswordStrength(){
+    const pwd = document.getElementById('new-password').value;
+    let lvl = 0;
+    if (pwd.length>=6) lvl++;
+    if (pwd.length>=8) lvl++;
+    if (/[a-z]/.test(pwd)) lvl++;
+    if (/[A-Z]/.test(pwd)) lvl++;
+    if (/[0-9]/.test(pwd)) lvl++;
+    if (/[^a-zA-Z0-9]/.test(pwd)) lvl++;
+    let cls,txt;
+    if (lvl<3){ cls='strength-weak'; txt='弱'; }
+    else if (lvl<5){ cls='strength-medium'; txt='中'; }
+    else { cls='strength-strong'; txt='强'; }
+    const meter = document.getElementById('password-strength');
+    const txtBox= document.getElementById('password-strength-text');
+    meter.className = 'strength-meter '+cls; txtBox.textContent = `密码强度：${txt}`;
+  }
+  async function changePassword(){
+    const cur = document.getElementById('current-password').value;
+    const pwd = document.getElementById('new-password').value;
+    const rep = document.getElementById('confirm-password').value;
+    clearPasswordErrors();
+    let ok = true;
+    if (!cur){ showPasswordError('current-password','请输入当前密码'); ok=false; }
+    if (!pwd){ showPasswordError('new-password','请输入新密码'); ok=false; }
+    else if (pwd.length<6){ showPasswordError('new-password','密码长度至少6位'); ok=false; }
+    if (!rep){ showPasswordError('confirm-password','请确认新密码'); ok=false; }
+    else if (pwd!==rep){ showPasswordError('confirm-password','两次输入的密码不一致'); ok=false; }
+    if (!ok) return;
+    PageUtils.showLoading('修改中...');
+    try{
+      //const res = await api.user.changePassword({current_password:cur,new_password:pwd});
+      const res = await api.user.changePassword({old_password:cur,new_password:pwd});
+      if (res.code===200){
+        document.getElementById('current-password').value = '';
+        document.getElementById('new-password').value = '';
+        document.getElementById('confirm-password').value = '';
+        updatePasswordStrength();
+        PageUtils.showMessage('密码修改成功','success');
+        showConfirmDialog({title:'密码修改成功',message:'为安全起见，建议您重新登录。是否立即重新登录？',onConfirm:logout});
+      }else throw new Error(res.message);
+    }catch(e){
+      PageUtils.showMessage(`修改失败：${e.message}`,'error');
+    }finally{
+      PageUtils.hideLoading();
+    }
+  }
+  function showPasswordError(f,msg){ const inp=document.getElementById(f); const box=document.getElementById(f+'-error'); if(box)box.textContent=msg; if(inp)inp.classList.add('invalid'); }
+  function clearPasswordErrors(){ ['current','new','confirm'].forEach(p=>{ const inp=document.getElementById(p+'-password'); const box=document.getElementById(p+'-password-error'); if(box)box.textContent=''; if(inp)inp.classList.remove('invalid'); }); }
+
+  /* ---------- 头像 ---------- */
+  async function handleAvatar(e){
+    const file = e.target.files[0]; if (!file) return;
+    if (!file.type.startsWith('image/')){ PageUtils.showMessage('请选择图片文件','error'); return; }
+    if (file.size>2*1024*1024){ PageUtils.showMessage('图片大小不能超过2MB','error'); return; }
+    const reader = new FileReader();
+    reader.onload = async ev=>{
+      elements.userAvatar.src = ev.target.result;
+      PageUtils.showLoading('上传中...');
+      /* 这里调真实接口即可 */
+      setTimeout(()=>{ PageUtils.hideLoading(); PageUtils.showMessage('头像上传成功','success'); },1500);
+    };
+    reader.readAsDataURL(file);
+  }
+
+  /* ---------- 退出 ---------- */
+  async function doLogout(){
+    try{ await api.user.logout(); }catch(e){}
+    ['userInfo','token','admin_token','adminInfo'].forEach(k=>localStorage.removeItem(k));
+    PageUtils.showMessage('已退出登录','success');
+    setTimeout(()=> location.href='login.html',1000);
+  }
+
+  /* ---------- 通用 ---------- */
+  function showConfirmDialog({title,message,onConfirm,onCancel}){
+    elements.confirmTitle.textContent   = title;
+    elements.confirmMessage.textContent = message;
+    elements.confirmModal.classList.add('active');
+    const ok  = elements.confirmOk.cloneNode(true);
+    const cancel = elements.confirmCancel.cloneNode(true);
+    elements.confirmOk.parentNode.replaceChild(ok,elements.confirmOk);
+    elements.confirmCancel.parentNode.replaceChild(cancel,elements.confirmCancel);
+    ok.addEventListener('click',()=>{ elements.confirmModal.classList.remove('active'); onConfirm&&onCancel(); });
+    cancel.addEventListener('click',()=>{ elements.confirmModal.classList.remove('active'); onCancel&&onCancel(); });
+    elements.confirmOk = ok; elements.confirmCancel = cancel;
+  }
+</script>
+</body>
+</html>
